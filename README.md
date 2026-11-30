@@ -2,6 +2,8 @@
 
 An Obsidian theme that turns your vault into an oldschool web page look inside a classic desktop window: silver bevelled chrome, blue title bars, blue underlined links, `border=1` tables and a dotted scrollbar track. Light and dark modes. Only CSS, no fonts or images bundled.
 
+You can view this theme on the Obsidian Community page here: ```https://community.obsidian.md/themes/classic-web```
+
 ![Classic-Web in dark and light mode](screenshot-split.png)
 
 | Dark | Light |
