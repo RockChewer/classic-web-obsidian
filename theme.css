@@ -6,6 +6,9 @@
    Only CSS, no fonts or images bundled.
    Inspired by WARMBOOT 88 by Mikuji — https://mikuji.itch.io/warmboot-88
    License: MIT
+
+   :not(#cw) only makes a selector stronger (nothing uses that id), so a
+   rule wins over Obsidian's own without forcing it.
 */
 
 body {
@@ -162,11 +165,14 @@ body {
 /* App chrome: a classic window on a teal desktop */
 .app-container, .workspace { background-color: var(--cw-desk); }
 /* note: .titlebar is a transparent overlay above the tab row — never give it a background */
-/* !important: Obsidian's translucent-window and sidebar rules are stronger */
+/* stronger selector: Obsidian's translucent-window and sidebar rules are stronger */
 .workspace-ribbon, .workspace-split.mod-left-split, .workspace-split.mod-right-split,
 .status-bar, .workspace-tab-header-container {
-  background-color: var(--cw-face) !important;
   font-family: var(--cw-font-ui);
+}
+.workspace-ribbon:not(#cw), .workspace-split.mod-left-split:not(#cw), .workspace-split.mod-right-split:not(#cw),
+.status-bar:not(#cw), .workspace-tab-header-container:not(#cw) {
+  background-color: var(--cw-face);
 }
 .workspace-ribbon { box-shadow: var(--cw-raised); }
 .workspace-split.mod-left-split .workspace-leaf-content,
@@ -175,29 +181,38 @@ body {
 /* tabs: the active tab is a title bar */
 .workspace-tab-header { border-radius: 0; }
 .workspace-tab-header-inner { padding: 0 8px; }
-/* !important: Obsidian's active-tab rules are stronger */
+/* stronger selector: Obsidian's active-tab rules are stronger */
 .workspace-tab-header.is-active,
 .mod-root .workspace-tab-header.is-active {
-  background: var(--cw-titlebar) !important;
   box-shadow: none;
 }
-/* !important: Obsidian's focused-tab text rules are stronger */
+.workspace-tab-header.is-active:not(#cw),
+.mod-root .workspace-tab-header.is-active:not(#cw) {
+  background: var(--cw-titlebar);
+}
+/* stronger selector: Obsidian's focused-tab text rules are stronger */
 .workspace-tab-header.is-active .workspace-tab-header-inner-title,
 .workspace-tab-header.is-active .workspace-tab-header-inner-icon,
 .workspace-tab-header.is-active .workspace-tab-header-inner-close-button {
-  color: #ffffff !important;
   font-weight: 700;
+}
+.workspace-tab-header.is-active .workspace-tab-header-inner-title:not(#cw),
+.workspace-tab-header.is-active .workspace-tab-header-inner-icon:not(#cw),
+.workspace-tab-header.is-active .workspace-tab-header-inner-close-button:not(#cw) {
+  color: #ffffff;
 }
 .workspace-tab-header:not(.is-active) { background: var(--cw-titlebar-off); }
 .workspace-tab-header:not(.is-active) .workspace-tab-header-inner-title { color: #f0f0f0; }
 .workspace-tab-header::before, .workspace-tab-header::after { display: none; }
 
 /* breadcrumb / view header = toolbar */
-/* !important: Obsidian's focused-pane header rule is stronger */
+/* stronger selector: Obsidian's focused-pane header rule is stronger */
 .view-header {
-  background-color: var(--cw-face) !important;
   border-bottom: 1px solid var(--cw-shadow);
   box-shadow: inset 0 -1px var(--cw-light);
+}
+.view-header:not(#cw) {
+  background-color: var(--cw-face);
 }
 .view-header-title, .view-header-breadcrumb { color: var(--cw-ink); font-family: var(--cw-font-ui); }
 
@@ -215,11 +230,11 @@ body {
 .nav-file-title, .nav-folder-title, .tree-item-self {
   border-radius: 0; color: var(--cw-ink); font-family: var(--cw-font-ui);
 }
-/* !important: Obsidian's selected/hover file rules are stronger */
-.nav-file-title.is-active, .tree-item-self.is-active,
-.nav-file-title.is-active:hover, .tree-item-self.is-active:hover {
-  background-color: var(--cw-title-a) !important;
-  color: #ffffff !important;
+/* stronger selector: Obsidian's selected/hover file rules are stronger */
+.nav-file-title.is-active:not(#cw), .tree-item-self.is-active:not(#cw),
+.nav-file-title.is-active:hover:not(#cw), .tree-item-self.is-active:hover:not(#cw) {
+  background-color: var(--cw-title-a);
+  color: #ffffff;
 }
 .nav-file-title:hover, .tree-item-self:hover { background-color: var(--background-modifier-hover); }
 
@@ -244,11 +259,13 @@ body {
   letter-spacing: 0.01em;
 }
 /* editing view: the h1 line gets the same navy title bar */
-/* !important: CodeMirror line padding rules are stronger */
+/* stronger selector: CodeMirror line padding rules are stronger */
 .markdown-source-view .cm-line.HyperMD-header-1 {
   background: var(--cw-titlebar);
-  padding: 3px 10px !important;
   box-shadow: inset -1px -1px var(--cw-dark), inset 1px 1px var(--cw-light);
+}
+.markdown-source-view .cm-line.HyperMD-header-1:not(#cw) {
+  padding: 3px 10px;
 }
 .HyperMD-header-1, .HyperMD-header-1 .cm-header-1, .HyperMD-header-1 .cm-formatting-header {
   color: #ffffff;
@@ -273,11 +290,11 @@ body {
 .markdown-rendered a, .markdown-rendered a.internal-link, .markdown-rendered a.external-link,
 .cm-hmd-internal-link, .cm-link, .cm-url {
   color: var(--link-color);
-  text-decoration: underline;
 }
-.markdown-rendered a:hover { color: var(--link-color-hover); text-decoration-thickness: 2px; }
+.cm-hmd-internal-link, .cm-link, .cm-url, .markdown-rendered a.footnote-link { text-decoration: underline; }
+.markdown-rendered a:hover { color: var(--link-color-hover); --link-decoration-thickness: 2px; }
 .theme-dark .markdown-rendered a:hover { background-color: rgba(63, 114, 214, 0.14); }
-.markdown-rendered a.internal-link.is-unresolved { color: var(--link-unresolved-color); text-decoration-style: dotted; opacity: 1; }
+.markdown-rendered a.internal-link.is-unresolved { color: var(--link-unresolved-color); opacity: 1; }
 .external-link { background-image: none; padding-right: 0; }
 
 /* horizontal rule = etched line */
@@ -342,17 +359,21 @@ body {
 .markdown-rendered tbody tr:hover td { background-color: var(--background-modifier-hover); }
 
 /* Dataview tables */
-/* !important: Dataview's own stylesheet loads after the theme */
-.table-view-table { border-collapse: separate !important; border-spacing: 2px; }
+/* stronger selector: Dataview's own stylesheet loads after the theme */
+.table-view-table { border-spacing: 2px; }
+.table-view-table:not(#cw) { border-collapse: separate; }
 .table-view-table > thead > tr > th {
   background-color: var(--cw-face);
   font-family: var(--cw-font-ui);
   box-shadow: var(--cw-raised);
-  border: none !important;
   white-space: nowrap;
   padding: 4px 8px;
 }
-.table-view-table > tbody > tr > td { border: 1px solid var(--cw-shadow) !important; padding: 3px 8px; }
+.table-view-table > thead > tr > th:not(#cw) {
+  border: none;
+}
+.table-view-table > tbody > tr > td { padding: 3px 8px; }
+.table-view-table > tbody > tr > td:not(#cw) { border: 1px solid var(--cw-shadow); }
 .table-view-table > tbody > tr:nth-child(even) > td { background-color: var(--cw-row); }
 
 /* callouts: little windows (raised silver panel + title bar) */
@@ -372,8 +393,8 @@ body {
   border: none;
   text-align: left;
 }
-/* !important: Obsidian's fold-icon colour rule is stronger */
-.callout-title-inner, .callout-icon .svg-icon, .callout-fold svg { color: #ffffff !important; }
+/* stronger selector: Obsidian's fold-icon colour rule is stronger */
+.callout-title-inner:not(#cw), .callout-icon .svg-icon:not(#cw), .callout-fold svg:not(#cw) { color: #ffffff; }
 .callout-content {
   background-color: var(--cw-page);
   box-shadow: var(--cw-sunken);
@@ -392,44 +413,53 @@ body {
 .callout[data-callout="question"] .callout-title { background: linear-gradient(90deg, #005a5a, #0a8a8a); }
 
 /* Controls: beveled buttons, sunken fields, chunky scrollbars */
-/* !important: Obsidian has many stronger button variants (mod-cta, mod-warning…) */
+/* stronger selector: Obsidian has many stronger button variants (mod-cta, mod-warning…) */
 button:not(.clickable-icon), .mod-cta, .dropdown {
-  background-color: var(--cw-face) !important;
-  color: var(--cw-ink) !important;
-  box-shadow: var(--cw-raised) !important;
-  border: none !important;
   font-family: var(--cw-font-ui);
 }
-/* !important: needed to beat the !important button rule above */
-button:not(.clickable-icon):active { box-shadow: var(--cw-sunken) !important; }
-/* !important: Obsidian's focus, setting and search field rules are stronger */
+button:not(.clickable-icon):not(#cw), .mod-cta:not(#cw), .dropdown:not(#cw) {
+  background-color: var(--cw-face);
+  color: var(--cw-ink);
+  box-shadow: var(--cw-raised);
+  border: none;
+}
+/* stronger selector: needed to beat the button rule above */
+button:not(.clickable-icon):active:not(#cw) { box-shadow: var(--cw-sunken); }
+/* stronger selector: Obsidian's focus, setting and search field rules are stronger */
 input[type="text"], input[type="search"], input[type="number"], input[type="email"],
 textarea, select, .prompt-input {
-  background-color: var(--background-modifier-form-field) !important;
   color: var(--cw-ink);
-  box-shadow: var(--cw-sunken) !important;
-  border: none !important;
 }
-/* !important: Obsidian's checkbox rules are stronger */
+input[type="text"]:not(#cw), input[type="search"]:not(#cw), input[type="number"]:not(#cw), input[type="email"]:not(#cw),
+textarea:not(#cw), select:not(#cw), .prompt-input:not(#cw) {
+  background-color: var(--background-modifier-form-field);
+  box-shadow: var(--cw-sunken);
+  border: none;
+}
+/* stronger selector: Obsidian's checkbox rules are stronger */
 input[type="checkbox"], .task-list-item-checkbox {
-  border-radius: 0 !important;
   box-shadow: var(--cw-sunken);
   background-color: var(--background-modifier-form-field);
   border: none;
 }
+input[type="checkbox"]:not(#cw), .task-list-item-checkbox:not(#cw) {
+  border-radius: 0;
+}
 
 /* menus, modals, popovers: raised windows with a title bar look */
-/* !important: Obsidian's modal/menu container rules are stronger */
+/* stronger selector: Obsidian's modal/menu container rules are stronger */
 .menu, .modal, .prompt, .popover, .suggestion-container {
-  background-color: var(--cw-face) !important;
-  box-shadow: var(--cw-raised), 2px 2px 0 rgba(0, 0, 0, 0.35) !important;
-  border: none !important;
   font-family: var(--cw-font-ui);
 }
-/* !important: Obsidian's selected-item rules are stronger */
-.menu-item.selected:not(.is-disabled), .suggestion-item.is-selected {
-  background-color: var(--cw-title-a) !important;
-  color: #ffffff !important;
+.menu:not(#cw), .modal:not(#cw), .prompt:not(#cw), .popover:not(#cw), .suggestion-container:not(#cw) {
+  background-color: var(--cw-face);
+  box-shadow: var(--cw-raised), 2px 2px 0 rgba(0, 0, 0, 0.35);
+  border: none;
+}
+/* stronger selector: Obsidian's selected-item rules are stronger */
+.menu-item.selected:not(.is-disabled):not(#cw), .suggestion-item.is-selected:not(#cw) {
+  background-color: var(--cw-title-a);
+  color: #ffffff;
 }
 /* desktop only: on mobile the modal title shares a centred header with the back arrow, so leave it alone */
 body:not(.is-mobile) .modal-title { background: var(--cw-titlebar); color: #ffffff; padding: 4px 10px; margin: -4px -4px 10px; }
@@ -464,16 +494,18 @@ body.styled-scrollbars ::-webkit-scrollbar-thumb:active { background-color: #2f7
 ::-webkit-scrollbar-corner { background-color: var(--cw-face); }
 
 /* tags: small raised buttons */
-/* !important: Obsidian's editor tag colour rule is stronger */
+/* stronger selector: Obsidian's editor tag colour rule is stronger */
 a.tag, .cm-hashtag {
   background-color: var(--cw-face);
-  color: var(--cw-ink) !important;
   box-shadow: var(--cw-raised);
   border-radius: 0;
   padding: 0 5px;
   text-decoration: none;
   font-family: var(--cw-font-ui);
   font-size: 0.85em;
+}
+a.tag:not(#cw), .cm-hashtag:not(#cw) {
+  color: var(--cw-ink);
 }
 
 /* properties box: a sunken panel */
@@ -490,13 +522,12 @@ a.tag, .cm-hashtag {
 /* window controls: close button, toggles, sliders */
 /* modal close (×): a bevelled window button that presses in
    (Obsidian 1.15 calls it .modal-header-button; .modal-close-button is the image viewer) */
-/* !important: the image viewer sets a white close icon */
+/* stronger selector: the image viewer sets a white close icon */
 .modal-header-button:not(.mod-cta),
 .modal-close-button {
   background-color: var(--cw-face);
   box-shadow: var(--cw-raised);
   border-radius: 0;
-  color: var(--cw-ink) !important;
   width: 26px;
   height: 24px;
   display: flex;
@@ -504,8 +535,14 @@ a.tag, .cm-hashtag {
   justify-content: center;
   padding: 0;
 }
+.modal-header-button:not(.mod-cta):not(#cw),
+.modal-close-button:not(#cw) {
+  color: var(--cw-ink);
+}
 .modal-header-button:not(.mod-cta):hover,
-.modal-close-button:hover { background-color: var(--cw-face); color: var(--cw-ink) !important; }
+.modal-close-button:hover { background-color: var(--cw-face); }
+.modal-header-button:not(.mod-cta):hover:not(#cw),
+.modal-close-button:hover:not(#cw) { color: var(--cw-ink); }
 .modal-header-button:not(.mod-cta):active,
 .modal-close-button:active { box-shadow: var(--cw-sunken); }
 
@@ -537,14 +574,16 @@ input[type="range"] {
   box-shadow: var(--cw-sunken);
   border-radius: 0;
 }
-/* !important: Obsidian's slider hover/drag rules are stronger */
+/* stronger selector: Obsidian's slider hover/drag rules are stronger */
 input[type="range"]::-webkit-slider-thumb {
-  background: var(--cw-face) !important;
-  box-shadow: var(--cw-raised) !important;
-  border: none !important;
   border-radius: 0;
 }
-input[type="range"]:active::-webkit-slider-thumb { box-shadow: var(--cw-sunken) !important; }
+input[type="range"]:not(#cw)::-webkit-slider-thumb {
+  background: var(--cw-face);
+  box-shadow: var(--cw-raised);
+  border: none;
+}
+input[type="range"]:active:not(#cw)::-webkit-slider-thumb { box-shadow: var(--cw-sunken); }
 
 /* Collapse arrows: keep them in the left gutter, clear of title bars and boxes */
 .markdown-rendered h1 .heading-collapse-indicator,
@@ -610,7 +649,7 @@ body {
 }
 
 /* Classic checkboxes (task lists): sunken white box, black tick */
-/* !important: Obsidian's checked/editor checkbox rules are stronger */
+/* stronger selector: Obsidian's checked/editor checkbox rules are stronger */
 input[type="checkbox"].task-list-item-checkbox,
 .markdown-rendered input[type="checkbox"],
 .markdown-source-view input[type="checkbox"] {
@@ -620,11 +659,15 @@ input[type="checkbox"].task-list-item-checkbox,
   height: 13px;
   margin-inline-end: 6px;
   vertical-align: -1px;
-  background-color: var(--background-modifier-form-field) !important;
-  box-shadow: var(--cw-sunken) !important;
-  border: none !important;
-  border-radius: 0 !important;
   cursor: pointer;
+}
+input[type="checkbox"].task-list-item-checkbox:not(#cw),
+.markdown-rendered input[type="checkbox"]:not(#cw),
+.markdown-source-view input[type="checkbox"]:not(#cw) {
+  background-color: var(--background-modifier-form-field);
+  box-shadow: var(--cw-sunken);
+  border: none;
+  border-radius: 0;
 }
 input[type="checkbox"].task-list-item-checkbox:checked,
 .markdown-rendered input[type="checkbox"]:checked,
@@ -639,18 +682,20 @@ input[type="checkbox"].task-list-item-checkbox:checked,
 .theme-dark .markdown-source-view input[type="checkbox"]:checked {
   background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3e%3cpath d='M3 6h1v1h1v1h1V7h1V6h1V5h1V4h1V3h1v2h-1v1H9v1H8v1H7v1H6v1H5V9H4V8H3z' fill='%23e6e6e6'/%3e%3c/svg%3e");
 }
-/* !important: hides Obsidian's own tick so only the pixel checkmark shows */
-input[type="checkbox"]:checked::after,
-.task-list-item-checkbox:checked::after { display: none !important; }
+/* stronger selector: hides Obsidian's own tick so only the pixel checkmark shows */
+input[type="checkbox"]:checked:not(#cw)::after,
+.task-list-item-checkbox:checked:not(#cw)::after { display: none; }
 .markdown-rendered .task-list-item.is-checked { color: var(--text-muted); }
 
 /* Hover previews: a raised window with a "Page preview" title bar */
-/* !important: must beat the !important window rule above */
+/* stronger selector: must beat the window rule above */
 .popover.hover-popover {
-  background-color: var(--cw-face) !important;
-  box-shadow: var(--cw-raised), 3px 3px 0 rgba(0, 0, 0, 0.35) !important;
-  border: none !important;
   padding: 3px;
+}
+.popover.hover-popover:not(#cw) {
+  background-color: var(--cw-face);
+  box-shadow: var(--cw-raised), 3px 3px 0 rgba(0, 0, 0, 0.35);
+  border: none;
 }
 .popover.hover-popover:not(.hover-editor)::before {
   content: "Page preview";
@@ -753,7 +798,7 @@ body.is-mobile .nav-file-title, body.is-mobile .nav-folder-title, body.is-mobile
 /* no hover on touch keep link styling steady when tapped */
 body.is-mobile .markdown-rendered a:hover {
   background-color: transparent;
-  text-decoration-thickness: 1px;
+  --link-decoration-thickness: 1px;
 }
 
 /* square corners */
@@ -770,21 +815,27 @@ body.is-mobile {
 /* search fields (settings, file search, quick switcher): square, one
    sunken box instead of a rounded pill inside a box */
 body.is-mobile { --search-input-radius: 0; --input-radius: 0; }
-/* !important: Obsidian's phone search-field rule is stronger */
+/* stronger selector: Obsidian's phone search-field rule is stronger */
 body.is-mobile .search-input-container,
 body.is-mobile .search-input-container input,
 body.is-mobile input[type="search"],
 body.is-mobile .prompt-input-container,
 body.is-mobile .prompt-input[type="text"] {
-  border-radius: 0 !important;
   corner-shape: round;
 }
+body.is-mobile .search-input-container:not(#cw),
+body.is-mobile .search-input-container input:not(#cw),
+body.is-mobile input[type="search"]:not(#cw),
+body.is-mobile .prompt-input-container:not(#cw),
+body.is-mobile .prompt-input[type="text"]:not(#cw) {
+  border-radius: 0;
+}
 /* the field itself is the sunken box; its holder draws nothing */
-/* !important: must beat the !important mobile .mod-raised rule below */
-body.is-mobile .search-input-container,
-body.is-mobile .search-input-container.mod-raised {
-  background: transparent !important;
-  box-shadow: none !important;
+/* stronger selector: must beat the mobile .mod-raised rule below */
+body.is-mobile .search-input-container:not(#cw),
+body.is-mobile .search-input-container.mod-raised:not(#cw) {
+  background: transparent;
+  box-shadow: none;
 }
 
 /* no teal desktop on a phone: the page colour runs to the screen edges,
@@ -817,22 +868,22 @@ body.is-mobile .markdown-preview-sizer > div {
 
 /* floating buttons (top bar, bottom bar, drawer): silver bevelled squares
    instead of glassy pills */
-/* !important: Obsidian's floating-nav .mod-raised rules are stronger */
-body.is-mobile .mod-raised {
-  background: var(--cw-face) !important;
-  box-shadow: var(--cw-raised) !important;
-  border-radius: 0 !important;
+/* stronger selector: Obsidian's floating-nav .mod-raised rules are stronger */
+body.is-mobile .mod-raised:not(#cw) {
+  background: var(--cw-face);
+  box-shadow: var(--cw-raised);
+  border-radius: 0;
 }
 /* Obsidian's iOS "glass" layer drew lighter blocks behind the buttons */
 body.is-mobile { --raised-mask-display: none; --raised-background: var(--cw-face); }
-/* !important: Obsidian's iOS glass layer rule is stronger */
-body.is-mobile .mod-raised::after,
-body.is-mobile.is-floating-nav.is-ios .mod-raised::after {
-  display: none !important;
-  backdrop-filter: none !important;
+/* stronger selector: Obsidian's iOS glass layer rule is stronger */
+body.is-mobile .mod-raised:not(#cw)::after,
+body.is-mobile.is-floating-nav.is-ios .mod-raised:not(#cw)::after {
+  display: none;
+  backdrop-filter: none;
 }
-/* !important: Obsidian's floating-nav .mod-raised rules are stronger */
-body.is-mobile .mod-raised { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+/* stronger selector: Obsidian's floating-nav .mod-raised rules are stronger */
+body.is-mobile .mod-raised:not(#cw) { backdrop-filter: none; -webkit-backdrop-filter: none; }
 body.is-mobile .mod-raised .clickable-icon,
 body.is-mobile .mod-raised .view-action { color: var(--cw-ink); border-radius: 0; }
 body.is-mobile .mod-raised .clickable-icon:active,
@@ -841,16 +892,18 @@ body.is-mobile .mod-raised .view-action:active { box-shadow: var(--cw-sunken); }
 /* top bar: one silver toolbar across the whole top (from the status bar
    down) holding a single sunken panel for all the buttons, instead of a
    box on the left and a box on the right */
-/* !important: Obsidian's floating phone header rule is stronger */
+/* stronger selector: Obsidian's floating phone header rule is stronger */
 body.is-phone .view-header {
-  margin-top: 0 !important;
-  padding-top: var(--view-header-top-offset) !important;
   padding-left: 10px;
   padding-right: 10px;
   padding-bottom: 4px;
-  background-color: var(--cw-face) !important;
   border-bottom: 1px solid var(--cw-dark);
   box-shadow: inset 0 -1px var(--cw-shadow);
+}
+body.is-phone .view-header:not(#cw) {
+  margin-top: 0;
+  padding-top: var(--view-header-top-offset);
+  background-color: var(--cw-face);
 }
 body.is-phone:not(.is-floating-nav) .view-header { position: relative; }
 body.is-phone .view-header::before {
@@ -863,21 +916,27 @@ body.is-phone .view-header::before {
   box-shadow: var(--cw-sunken);
   pointer-events: none;
 }
-/* !important: must beat the !important mobile .mod-raised rule */
+/* stronger selector: must beat the mobile .mod-raised rule */
 body.is-phone .view-header .mod-raised,
 body.is-phone .view-header .view-header-left,
 body.is-phone .view-header .view-actions,
 body.is-phone .view-header .view-action,
 body.is-phone .view-header .clickable-icon {
-  background: transparent !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  box-shadow: none !important;
-  border: none !important;
   outline: none;
 }
-/* !important: must beat the !important rule above */
-body.is-phone .view-header .view-action:active { box-shadow: var(--cw-sunken) !important; }
+body.is-phone .view-header .mod-raised:not(#cw),
+body.is-phone .view-header .view-header-left:not(#cw),
+body.is-phone .view-header .view-actions:not(#cw),
+body.is-phone .view-header .view-action:not(#cw),
+body.is-phone .view-header .clickable-icon:not(#cw) {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  border: none;
+}
+/* stronger selector: must beat the rule above */
+body.is-phone .view-header .view-action:active:not(#cw) { box-shadow: var(--cw-sunken); }
 
 /* properties: folded by default; tap "Properties" to open, tap the note
    to fold it again (also stays open while you edit a value) */
@@ -891,13 +950,15 @@ body.is-mobile .metadata-container:focus-within .metadata-properties-title::afte
 
 /* drawer: the file-list buttons (new note, new folder, sort, collapse)
    sit in one sunken panel, like the top bar, instead of over a fade */
-/* !important: Obsidian's floating-nav drawer rule is stronger */
+/* stronger selector: Obsidian's floating-nav drawer rule is stronger */
 body.is-mobile .workspace-drawer .nav-buttons-container {
-  background-color: var(--cw-face) !important;
   box-shadow: var(--cw-sunken);
   margin: 0 8px 6px;
   padding: 4px 6px;
   justify-content: space-around;
+}
+body.is-mobile .workspace-drawer .nav-buttons-container:not(#cw) {
+  background-color: var(--cw-face);
 }
 body.is-mobile .workspace-drawer .nav-buttons-container::after { display: none; }
 body.is-mobile .workspace-drawer .nav-buttons-container .nav-action-button { border-radius: 0; }
@@ -916,19 +977,21 @@ body.is-mobile .workspace-drawer-vault-switcher { font-family: var(--cw-font-ui)
 
 /* mobile toolbar and navbar as silver bevelled button rows */
 /* floating bottom bar: a silver bevelled box behind the buttons */
-/* !important: Obsidian's floating navbar styling is stronger */
+/* stronger selector: Obsidian's floating navbar styling is stronger */
 body.is-mobile.is-floating-nav .mobile-navbar {
-  background: var(--cw-face) !important;
-  box-shadow: var(--cw-raised) !important;
-  border: none !important;
   border-radius: 0;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
-/* !important: must beat the !important mobile .mod-raised rule */
-body.is-mobile.is-floating-nav .mobile-navbar .mobile-navbar-actions {
-  background: transparent !important;
-  box-shadow: none !important;
+body.is-mobile.is-floating-nav .mobile-navbar:not(#cw) {
+  background: var(--cw-face);
+  box-shadow: var(--cw-raised);
+  border: none;
+}
+/* stronger selector: must beat the mobile .mod-raised rule */
+body.is-mobile.is-floating-nav .mobile-navbar .mobile-navbar-actions:not(#cw) {
+  background: transparent;
+  box-shadow: none;
 }
 body.is-mobile .mobile-toolbar,
 body.is-mobile:not(.is-floating-nav) .mobile-navbar {
@@ -970,12 +1033,16 @@ body.is-phone .markdown-source-view.mod-cm6 .cm-scroller {
   padding-left: 14px;
   padding-right: 14px;
 }
-/* !important: must beat the !important editor h1 padding rule */
+/* stronger selector: must beat the editor h1 padding rule */
 body.is-phone .inline-title,
 body.is-phone .markdown-rendered h1,
 body.is-phone .markdown-source-view .cm-line.HyperMD-header-1 {
   font-size: 1.05em;
-  padding: 4px 8px !important;
+}
+body.is-phone .inline-title:not(#cw),
+body.is-phone .markdown-rendered h1:not(#cw),
+body.is-phone .markdown-source-view .cm-line.HyperMD-header-1:not(#cw) {
+  padding: 4px 8px;
 }
 body.is-phone .markdown-rendered h2 { font-size: 1.4em; margin-top: 0.9em; }
 body.is-phone .markdown-rendered h3 { font-size: 1.15em; }
