@@ -6,7 +6,7 @@ Only the latest release of Classic-Web gets fixes. If you're on an older version
 
 ## What the theme does
 
-Classic-Web is a CSS-only Obsidian theme. It:
+Classic-Web is a CSS-only Obsidian theme.
 
 - runs no scripts
 - collects no data and has no tracking
@@ -14,11 +14,10 @@ Classic-Web is a CSS-only Obsidian theme. It:
 
 ## Reporting a vulnerability
 
-Please report security problems privately, not in a public issue. Use **Report a vulnerability** on the repository's [Security tab](https://github.com/RockChewer/classic-web-obsidian/security). I aim to reply within a week.
+Please report security problems privately, not in a public issue. Use **Report a vulnerability** on the repository's [Security tab](https://github.com/RockChewer/classic-web-obsidian/security). I aim to reply within a a couple days.
 
 Examples of what to report:
 
-- a version of the theme that loads anything from another website
 - styling that hides or disguises part of Obsidian's interface, such as a warning, a dialog or a button
 
 Please include the Classic-Web version, your Obsidian version and system, and the steps to see the problem.
