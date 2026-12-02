@@ -92,7 +92,7 @@ body {
   --link-external-color-hover: var(--cw-link-hover);
   --link-unresolved-color: var(--cw-link-red);
   --h1-color: #ffffff; --h2-color: var(--cw-accent); --h3-color: var(--cw-accent);
-  --h4-color: var(--cw-ink); --h5-color: var(--cw-ink); --h6-color: var(--cw-ink-soft);
+  --h4-color: var(--cw-accent); --h5-color: var(--cw-accent); --h6-color: var(--cw-accent);
   --bold-color: var(--cw-ink);
   --code-background: #f2f2f2;
   --code-normal: #000000;
@@ -143,7 +143,7 @@ body {
   --link-external-color-hover: var(--cw-link-hover);
   --link-unresolved-color: var(--cw-link-red);
   --h1-color: #ffffff; --h2-color: var(--cw-accent); --h3-color: var(--cw-accent);
-  --h4-color: var(--cw-ink); --h5-color: var(--cw-ink); --h6-color: var(--cw-ink-soft);
+  --h4-color: var(--cw-accent); --h5-color: var(--cw-accent); --h6-color: var(--cw-accent);
   --bold-color: #f4f4f4;
   --code-background: #242424;
   --code-normal: #e6e6e6;
@@ -180,7 +180,7 @@ body {
 
 /* tabs: the active tab is a title bar */
 .workspace-tab-header { border-radius: 0; }
-.workspace-tab-header-inner { padding: 0 8px; }
+.mod-root .workspace-tab-header-inner { padding: 0 8px; }
 /* stronger selector: Obsidian's active-tab rules are stronger */
 .workspace-tab-header.is-active,
 .mod-root .workspace-tab-header.is-active {
@@ -972,11 +972,21 @@ body:not(.is-mobile) .setting-items {
 /* table headers stay silver on hover (Obsidian clears every other one) */
 .markdown-rendered thead tr > th:nth-child(n) { background-color: var(--cw-face); }
 
+/* light mode: warning text dark enough for silver */
+.theme-light { --text-warning: #7a3a00; }
+
+/* red menu text, file type labels, hovered links (still darker than a link) and card names: readable */
+.theme-light .menu-item.is-warning:not(.selected):not(#cw) :is(.menu-item-title, .menu-item-icon) { color: #900000; }
+.theme-dark .menu-item.is-warning:not(.selected):not(#cw) :is(.menu-item-title, .menu-item-icon) { color: #ff9a9a; }
+.nav-file-title:not(.is-active) .nav-file-tag:not(#cw) { color: var(--cw-ink); }
+.canvas-node-label { color: var(--text-muted); }
+.theme-dark { --cw-link-hover: #73a5f5; }
+
 /* small labels on silver: darker so they can be read */
 .vertical-tab-header-group-title, .search-empty-state { color: var(--text-muted); }
 
 /* Dialogs: the close button sits inside the title bar (desktop) */
-body:not(.is-mobile) .modal:not(.mod-settings):not(.mod-sidebar-layout):has(> .modal-header > .modal-title:not(:empty)) > .modal-header-button:not(.mod-cta) {
+body:not(.is-mobile) .modal:not(.mod-settings):not(.mod-sidebar-layout) > .modal-header-button:not(.mod-cta) {
   top: calc(var(--size-4-4) - 1px);
   inset-inline-end: calc(var(--size-4-4) - 1px);
   width: 22px;
@@ -1106,6 +1116,336 @@ body:not(.is-mobile) .modal:not(.mod-settings) .modal-title { padding-inline-end
 .theme-dark .bases-view input[type="checkbox"]:checked:not(#cw) {
   background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3e%3cpath d='M3 6h1v1h1v1h1V7h1V6h1V5h1V4h1V3h1v2h-1v1H9v1H8v1H7v1H6v1H5V9H4V8H3z' fill='%23e6e6e6'/%3e%3c/svg%3e");
 }
+
+/* Bases menus: the same tick, white icons on the navy row, square pickers */
+.bases-toolbar-menu input[type="checkbox"]:checked:not(#cw) {
+  background-color: var(--background-modifier-form-field);
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3e%3cpath d='M3 6h1v1h1v1h1V7h1V6h1V5h1V4h1V3h1v2h-1v1H9v1H8v1H7v1H6v1H5V9H4V8H3z' fill='%23000'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: center;
+}
+.theme-dark .bases-toolbar-menu input[type="checkbox"]:checked:not(#cw) {
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3e%3cpath d='M3 6h1v1h1v1h1V7h1V6h1V5h1V4h1V3h1v2h-1v1H9v1H8v1H7v1H6v1H5V9H4V8H3z' fill='%23e6e6e6'/%3e%3c/svg%3e");
+}
+.bases-toolbar-menu-item.is-selected :is(.bases-toolbar-menu-item-info-icon, .bases-toolbar-menu-item-icon, .bases-toolbar-menu-item-name):not(#cw),
+.bases-toolbar-menu-item.is-selected :is(.bases-toolbar-menu-item-info-icon, .bases-toolbar-menu-item-icon) .svg-icon:not(#cw) { color: #ffffff; }
+:is(.bases-toolbar-menu, .drag-reorder-ghost) :is(.combobox-button, .metadata-property, .filter-statement, .filter-expression):not(#cw) { border-radius: 0; }
+.bases-toolbar-menu .flair:not(#cw) {
+  background-color: var(--background-modifier-form-field);
+  color: var(--text-normal);
+  border-radius: 0;
+  box-shadow: inset 1px 1px var(--cw-shadow), inset -1px -1px var(--cw-light);
+}
+/* empty boxes in dark mode need an edge */
+.theme-dark :is(.bases-view, .bases-toolbar-menu) input[type="checkbox"]:not(:focus-visible):not(#cw) {
+  outline: 1px solid #8a8a8a;
+  outline-offset: -1px;
+}
+
+/* Bases: pressed toolbar buttons, silver group bars, sunken totals, row hover */
+.bases-toolbar .text-icon-button.has-active-menu:not(#cw) { background-color: var(--cw-face); color: var(--cw-ink); box-shadow: var(--cw-sunken); }
+.bases-toolbar .text-icon-button.has-active-menu :is(.text-button-label, .text-button-icon):not(#cw) { color: var(--cw-ink); }
+.bases-toolbar-menu-item.mod-hidden:not(.is-selected) .bases-toolbar-menu-item-name:not(#cw) { color: var(--text-muted); }
+.bases-view .bases-group-heading {
+  background-color: var(--cw-face);
+  box-shadow: var(--cw-raised);
+  color: var(--cw-ink);
+  font-family: var(--cw-font-ui);
+}
+.bases-view .bases-group-heading :is(.bases-group-property, .bases-group-value, .collapse-icon) { color: var(--cw-ink); }
+.bases-view .bases-table-group-summary-row .bases-td {
+  background-color: var(--cw-row);
+  box-shadow: inset 1px 1px var(--cw-shadow), inset -1px -1px var(--cw-light);
+}
+.bases-view .bases-table-footer, .bases-embed .bases-table-footer { background-color: var(--cw-face); box-shadow: 0 -1px var(--cw-shadow), inset 0 1px var(--cw-light); }
+.bases-table-footer .bases-td:not(#cw) { background-color: var(--cw-face); box-shadow: inset 1px 1px var(--cw-shadow), inset -1px -1px var(--cw-light); }
+.bases-table-summary-cell :is(.summary-content, .summary-function-name) { color: var(--cw-ink); }
+.theme-light { --cw-row-hover: #dde3f3; }
+.theme-dark { --cw-row-hover: #373f50; }
+.bases-view .bases-tbody .bases-tr:hover .bases-td:not(#cw) { background-color: var(--cw-row-hover); }
+
+/* on a phone the footer reaches behind the bottom bar: only its cells are silver */
+body.is-phone .bases-table-footer:not(#cw) { background-color: var(--cw-page); box-shadow: none; }
+
+/* grouped cards: a full-width bar with a gap below */
+.is-grouped .bases-cards-container .bases-group-heading:not(#cw) {
+  width: 100%;
+  padding: 4px 8px;
+  border-bottom: 4px solid transparent;
+  background-clip: padding-box;
+}
+
+/* Bases cards: little windows with a navy title bar */
+.bases-view .bases-cards-item {
+  background-color: var(--cw-page);
+  box-shadow: var(--cw-raised), inset 0 0 0 3px var(--cw-face);
+}
+.bases-view .bases-cards-item:hover { box-shadow: var(--cw-raised), inset 0 0 0 3px var(--cw-face), 2px 2px 0 rgba(0, 0, 0, 0.35); }
+.bases-cards-property.mod-title { isolation: isolate; width: 100%; }
+.bases-cards-property.mod-title::before {
+  content: "";
+  position: absolute;
+  inset: -5px 3px 0;
+  background: var(--cw-titlebar);
+  z-index: -1;
+}
+.bases-cards-property.mod-title :is(.bases-cards-line, .bases-rendered-value, a):not(#cw) { color: #ffffff; }
+
+/* Plugins: these rules only apply when the plugin is installed */
+
+/* Calendar (also Dataview's calendar): sunken page, raised buttons, today in navy */
+#calendar-container {
+  --color-background-day: transparent;
+  --color-background-day-hover: var(--cw-row-hover);
+  --color-background-day-active: var(--cw-face);
+  --color-background-weeknum: var(--cw-face);
+  --color-background-heading: var(--cw-face);
+  --color-background-weekend: transparent;
+  --color-text-today: #ffffff;
+  --color-text-title: var(--cw-ink);
+  --color-text-heading: var(--cw-ink);
+  --color-text-day: var(--text-normal);
+  --color-text-weeknum: var(--cw-ink);
+  --color-dot: var(--text-normal);
+  --color-arrow: var(--cw-ink);
+  --color-button: var(--cw-ink);
+}
+#calendar-container .nav { padding: 0 2px; margin-bottom: 6px; }
+#calendar-container .title { font-family: var(--cw-font-ui); font-size: 14px; font-weight: 700; color: var(--cw-ink); border: none; margin: 0; }
+#calendar-container .title .year { color: var(--cw-ink); }
+#calendar-container .right-nav { gap: 2px; align-items: center; }
+#calendar-container .arrow, #calendar-container .reset-button {
+  background-color: var(--cw-face);
+  box-shadow: var(--cw-raised);
+  border-radius: 0;
+  color: var(--cw-ink);
+  height: 22px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#calendar-container .reset-button { padding: 0 8px; letter-spacing: 0; }
+#calendar-container .arrow:active, #calendar-container .reset-button:active { box-shadow: var(--cw-sunken); }
+#calendar-container table.calendar {
+  background-color: var(--cw-page);
+  border: none;
+  box-shadow: var(--cw-sunken);
+  border-collapse: separate;
+  border-spacing: 0;
+  padding: 2px;
+}
+#calendar-container table.calendar th {
+  background-color: var(--cw-face);
+  color: var(--cw-ink);
+  border: none;
+  border-bottom: 1px solid var(--cw-shadow);
+  box-shadow: none;
+}
+#calendar-container table.calendar td { background-color: transparent; border: none; box-shadow: none; padding: 1px; }
+#calendar-container .day, #calendar-container .week-num { border-radius: 0; color: var(--text-normal); }
+#calendar-container .day:hover { background-color: var(--cw-row-hover); }
+#calendar-container .day.adjacent-month { opacity: 1; color: var(--text-muted); }
+#calendar-container .day.active { background-color: var(--cw-face); color: var(--cw-ink); box-shadow: inset 1px 1px var(--cw-shadow), inset -1px -1px var(--cw-light); }
+#calendar-container .day.today { background-color: var(--cw-title-a); color: #ffffff; box-shadow: none; --color-dot: #ffffff; }
+#calendar-container .day.today.active { outline: 1px dotted #ffffff; outline-offset: -3px; }
+
+/* Omnisearch: white text on the navy row */
+.omnisearch-result { border-radius: 0; }
+.omnisearch-result.is-selected :is(.omnisearch-result__title, .omnisearch-result__title span, .omnisearch-result__extension, .omnisearch-result__counter,
+  .omnisearch-result__folder-path, .omnisearch-result__folder-path span, .omnisearch-result__body, .omnisearch-result__icon, .svg-icon):not(.omnisearch-highlight):not(#cw) { color: #ffffff; }
+.omnisearch-result .omnisearch-highlight:not(#cw) { background-color: var(--cw-mark); color: var(--text-normal); text-decoration: none; }
+.omnisearch-result :is(.omnisearch-result__counter, .omnisearch-result__extension, .omnisearch-result__folder-path):not(#cw) { color: var(--text-muted); }
+
+/* a calendar always fits the width, on phones too */
+body.is-mobile #calendar-container table.calendar { display: table; table-layout: fixed; width: 100%; overflow: hidden; }
+body.is-mobile #calendar-container table.calendar :is(th, td) { min-width: 0; white-space: normal; }
+
+/* breadcrumb slashes and card placeholders: readable */
+.view-header-breadcrumb-separator:not(#cw), .kanban-plugin .cm-placeholder:not(#cw) { color: var(--text-muted); }
+
+/* dark mode: empty task boxes need an edge */
+.theme-dark :is(.task-list-item-checkbox, .metadata-container input[type="checkbox"]):not(:checked):not(:focus-visible):not(#cw) {
+  outline: 1px solid #8a8a8a;
+  outline-offset: -1px;
+}
+
+/* Hover Editor: square windows */
+.popover.hover-editor:not(#cw), .popover.hover-editor :is(.popover-content, .popover-titlebar, .workspace-leaf, .workspace-leaf-content):not(#cw) { border-radius: 0; }
+
+/* Dataview: sunken message boxes, square inline fields */
+.markdown-rendered .dataview.dataview-error-box, .dataview-error-box {
+  border: none;
+  border-radius: 0;
+  background-color: var(--cw-row);
+  box-shadow: var(--cw-sunken);
+  padding: 6px 12px;
+  min-height: 0;
+}
+.dataview.dataview-error-message { color: var(--text-muted); margin: 4px 0; }
+.dataview.inline-field-key, .dataview.inline-field-value, .dataview.inline-field-standalone-value {
+  border-radius: 0;
+  color: var(--cw-ink);
+  background-color: var(--cw-face);
+}
+.dataview.inline-field-value, .dataview.inline-field-standalone-value { background-color: var(--cw-row); color: var(--text-normal); }
+
+/* Kanban: lanes are windows with a navy title bar, cards are raised panels */
+.kanban-plugin__lane:not(#cw) {
+  background-color: var(--cw-face);
+  border: none;
+  border-radius: 0;
+  box-shadow: var(--cw-raised), 2px 2px 0 rgba(0, 0, 0, 0.25);
+  padding: 3px;
+}
+.is-dropping > .kanban-plugin__lane:not(#cw) { outline: 1px dotted var(--cw-ink); background-color: var(--cw-row-hover); }
+.kanban-plugin__lane-header-wrapper:not(#cw) { background: var(--cw-titlebar); border: none; padding-block: 5px; }
+.kanban-plugin__lane-header-wrapper :is(.kanban-plugin__lane-title, .kanban-plugin__lane-title-text, .kanban-plugin__markdown-preview-view, .kanban-plugin__markdown-preview-view p,
+  .kanban-plugin__lane-title-count, .kanban-plugin__lane-grip, .kanban-plugin__lane-collapse, .kanban-plugin__lane-settings-button, .svg-icon):not(#cw) { color: #ffffff; }
+.kanban-plugin__lane-header-wrapper .kanban-plugin__lane-title-count.wip-exceeded:not(#cw) { background-color: #a00000; }
+.kanban-plugin__lane-header-wrapper .kanban-plugin__lane-settings-button:not(#cw) { background: none; box-shadow: none; }
+.kanban-plugin__lane-header-wrapper .kanban-plugin__lane-input:not(#cw) { background-color: var(--background-modifier-form-field); color: var(--text-normal); border-radius: 0; }
+.kanban-plugin__item:not(#cw) {
+  border: none;
+  border-radius: 0;
+  box-shadow: inset -1px -1px var(--cw-shadow), inset 1px 1px var(--cw-light), 0 0 0 1px var(--cw-dark);
+  margin: 1px;
+}
+.kanban-plugin__item :is(.kanban-plugin__item-content-wrapper, .kanban-plugin__item-title-wrapper):not(#cw) { background-color: var(--cw-page); }
+.kanban-plugin__item .kanban-plugin__item-metadata-wrapper:not(:empty):not(#cw) { background-color: var(--cw-row); }
+.kanban-plugin__item-button-wrapper:not(#cw), .kanban-plugin__item-form:not(#cw) { border: none; }
+.kanban-plugin__item-form .kanban-plugin__item-input-wrapper:not(#cw) { border: none; border-radius: 0; box-shadow: var(--cw-sunken); background-color: var(--background-modifier-form-field); }
+button.kanban-plugin__new-item-button:not(#cw) { background-color: var(--cw-face); color: var(--cw-ink); }
+.kanban-plugin__lane-form-wrapper:not(#cw), .kanban-plugin__date-picker .flatpickr-calendar:not(#cw) {
+  background-color: var(--cw-face);
+  border: none;
+  border-radius: 0;
+  box-shadow: var(--cw-raised), 2px 2px 0 rgba(0, 0, 0, 0.35);
+}
+.kanban-plugin__date-picker :is(.flatpickr-day, .flatpickr-prev-month, .flatpickr-next-month, .cur-year, select):not(#cw) { border-radius: 0; }
+.kanban-plugin__date-picker .flatpickr-day:is(.prevMonthDay, .nextMonthDay):not(.selected):not(#cw) { color: var(--text-muted); }
+:is(.kanban-plugin__date, .cm-kanban-date-wrapper, .cm-kanban-time-wrapper, .kanban-plugin__item-task-inline-metadata-item):not(#cw) { border-radius: 0; }
+.kanban-plugin__lane-items > .kanban-plugin__placeholder:only-child:not(#cw) { border-radius: 0; border: 1px dotted var(--cw-shadow); }
+
+/* Tasks: edit window and query results */
+body.is-phone .tasks-modal .tasks-modal-dates-section :is(input, .tasks-modal-parsed-date) { min-width: 0; max-width: 100%; }
+body.is-phone .tasks-modal .tasks-modal-dates-section { overflow: hidden; }
+.tasks-modal-button-section:not(#cw) { background-color: var(--cw-face); }
+body:not(.is-mobile) .tasks-edit-modal-container .modal-option-button:not(#cw) {
+  top: calc(var(--size-4-4) - 1px);
+  inset-inline-end: calc(var(--size-4-4) + 23px);
+  width: 22px;
+  height: 20px;
+}
+body:not(.is-mobile) .modal.tasks-edit-modal-container:not(.mod-settings) .modal-title { padding-inline-end: 60px; }
+.tasks-modal hr { border: none; height: 2px; background: none; border-top: 1px solid var(--cw-shadow); border-bottom: 1px solid var(--cw-light); }
+.tasks-modal-priority-section .task-modal-priority-option-container input + label:not(#cw) { border-radius: 0; }
+:is(.tasks-options-modal-group, .tasks-options-modal-field, .tasks-options-modal-checkboxes label):not(#cw) { border-radius: 0; }
+.tasks-options-modal .tasks-options-modal-footer:not(#cw) { background-color: var(--cw-face); }
+.block-language-tasks .task-count, .block-language-tasks .tasks-count {
+  background-color: var(--cw-face);
+  color: var(--cw-ink);
+  box-shadow: inset 1px 1px var(--cw-shadow), inset -1px -1px var(--cw-light);
+  font-family: var(--cw-font-ui);
+  font-size: 0.85em;
+  padding: 2px 8px;
+}
+
+/* dialogs without a title: a blank strip, so the close button doesn't cover the content */
+body:not(.is-mobile) .modal:not(.mod-settings):not(.mod-sidebar-layout) > .modal-header:not(#cw) > .modal-title:empty {
+  display: block;
+  min-height: 24px;
+  background: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Admonition: title icons line up, copy button readable on the title bar, plain buttons in its window */
+.admonition-title .admonition-title-icon { align-self: center; }
+.admonition-title .admonition-title-icon > div { display: flex; }
+.admonition-title .admonition-content-copy:not(#cw), .callout-title .admonition-content-copy:not(#cw) { color: #ffffff; }
+.admonition.no-title .admonition-content-copy:not(#cw) { color: var(--cw-ink); }
+.insert-admonition-modal :is(button, .clickable-icon):focus:not(:focus-visible) { box-shadow: var(--cw-raised); }
+
+/* Linter: preview and its boxes */
+.linter-diff-preview-view .linter-diff-preview-header { background-color: var(--cw-face); border-bottom: 1px solid var(--cw-shadow); }
+.linter-diff-preview-view .linter-diff-preview-header h3 { color: var(--cw-ink); font-family: var(--cw-font-ui); border: none; }
+.linter-diff-preview-view :is(.linter-diff, .linter-diff-summary) {
+  background-color: var(--cw-page);
+  border: none;
+  border-radius: 0;
+  box-shadow: var(--cw-sunken);
+}
+.linter-diff-preview-view .linter-diff-skip { color: var(--text-muted); background-color: var(--cw-row); border-color: var(--cw-shadow); }
+
+/* Style Settings: silver section bars, square color picker */
+.style-settings-heading[data-level="0"]:not(#cw) {
+  background-color: var(--cw-face);
+  border: none;
+  box-shadow: var(--cw-raised);
+  padding: 6px 10px;
+}
+.style-settings-heading[data-level="0"] .setting-item-name:not(#cw), .style-settings-heading .style-settings-collapse-indicator:not(#cw) { color: var(--cw-ink); }
+.style-settings-filter-result-count:not(#cw) { color: var(--text-muted); }
+:is(.style-settings-error, .style-settings-empty):not(#cw) { border-radius: 0; box-shadow: var(--cw-sunken); background-color: var(--cw-row); }
+.themed-color-wrapper > div:not(#cw) { border-radius: 0; background-color: var(--cw-row); box-shadow: inset 1px 1px var(--cw-shadow), inset -1px -1px var(--cw-light); }
+.pickr .pcr-button:not(#cw), .pickr .pcr-button:not(#cw)::before, .pickr .pcr-button:not(#cw)::after { border-radius: 0; }
+.pickr .pcr-button:not(#cw) { box-shadow: 0 0 0 1px var(--cw-shadow); }
+.pcr-app:not(#cw) {
+  background-color: var(--cw-face);
+  border-radius: 0;
+  box-shadow: var(--cw-raised), 2px 2px 0 rgba(0, 0, 0, 0.35);
+}
+.pcr-app :is(.pcr-palette, .pcr-result, .pcr-type, .pcr-current-color, .pcr-swatches > button, .pcr-interaction input):not(#cw) { border-radius: 0; }
+.pcr-app .pcr-interaction .pcr-result:not(#cw) { background-color: var(--background-modifier-form-field); color: var(--text-normal); box-shadow: var(--cw-sunken); }
+.pcr-app .pcr-interaction input:is(.pcr-type, .pcr-save, .pcr-cancel, .pcr-clear):not(#cw) { background-color: var(--cw-face); color: var(--cw-ink); box-shadow: var(--cw-raised); }
+.pcr-app .pcr-interaction input.pcr-type.active:not(#cw) { background-color: var(--cw-title-a); color: #ffffff; }
+
+/* dark mode: code operators and tags bright enough on grey */
+.theme-dark { --code-operator: #ff8085; --code-tag: #ff8085; }
+
+/* Templater: suggestion list */
+.CodeMirror-hints:not(#cw) { background-color: var(--cw-face); border: none; border-radius: 0; box-shadow: var(--cw-raised); }
+.CodeMirror-hint:not(#cw) { color: var(--cw-ink); border-radius: 0; }
+li.CodeMirror-hint-active:not(#cw) { background-color: var(--cw-title-a); color: #ffffff; }
+
+/* editing view: the edit button on a callout's (or admonition's) title bar is white */
+.markdown-source-view.mod-cm6 .cm-embed-block.cm-callout > .embed-actions > .embed-action:not(#cw),
+.markdown-source-view.mod-cm6 .cm-embed-block > .admonition-plugin:not(.no-title) ~ .embed-actions > .embed-action:not(#cw) { color: #ffffff; background: none; box-shadow: none; border-radius: 0; }
+.markdown-source-view.mod-cm6 .cm-embed-block.cm-callout > .embed-actions > .embed-action:hover:not(#cw),
+.markdown-source-view.mod-cm6 .cm-embed-block > .admonition-plugin:not(.no-title) ~ .embed-actions > .embed-action:hover:not(#cw) { background-color: rgba(255, 255, 255, 0.25); }
+
+/* dark mode: the dotted focus line on the default button is as bright as other buttons' */
+.theme-dark button.mod-cta:not(.clickable-icon):focus-visible:not(#cw) { outline-color: var(--cw-ink); }
+
+/* editing view: floating callouts sit full width (editor lines can't flow beside them) */
+.markdown-source-view.mod-cm6 :is(.cm-callout > .markdown-rendered, .cm-preview-code-block) > .callout[data-callout="info"]:not([data-callout-metadata~="normal"]),
+.markdown-source-view.mod-cm6 :is(.cm-callout > .markdown-rendered, .cm-preview-code-block) > .callout:is([data-callout-metadata~="right"], [data-callout-metadata~="left"]) { float: none; width: auto; margin: 0; }
+
+/* Kanban settings: the searchable dropdown (Note template) matches other dropdowns */
+.choices .choices__inner:not(#cw) {
+  background-color: var(--cw-face);
+  color: var(--cw-ink);
+  border: none;
+  border-radius: 0;
+  box-shadow: var(--cw-raised);
+  font-family: var(--cw-font-ui);
+  font-size: 12px;
+}
+.choices .choices__list--single .choices__item:not(#cw) { color: var(--cw-ink); }
+.choices[data-type*="select-one"]:not(#cw)::after { border-color: var(--cw-ink) transparent transparent; }
+.choices[data-type*="select-one"].is-open:not(#cw)::after { border-color: transparent transparent var(--cw-ink); }
+.choices .choices__list--dropdown:not(#cw) {
+  background-color: var(--cw-face);
+  color: var(--cw-ink);
+  border: 1px solid var(--cw-dark);
+  border-radius: 0;
+  box-shadow: none;
+  font-family: var(--cw-font-ui);
+  font-size: 12px;
+}
+.choices .choices__list--dropdown .choices__item:not(#cw) { color: var(--cw-ink); }
+.choices .choices__list--dropdown .choices__item--selectable.is-highlighted:not(#cw) { background-color: var(--cw-title-a); color: #ffffff; }
 
 /* Mobile: iPhone and iPad */
 /*   Targets Obsidian's own device classes, so it only affects mobile:

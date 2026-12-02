@@ -14,17 +14,19 @@ You can view this theme on the Obsidian Community page here: ```https://communit
 
 - **Window chrome:** silver bevelled sidebars, tab bar, status bar and buttons; the active tab and every `# H1` are navy title bars.
 - **Web-page notes:** each note is a white or grey page in a sunken frame, with blue underlined links and etched `<hr>`-style rules under `## H2` headings.
-- **Oldschool tables:** raised outer border, sunken cells, cell spacing like `border=1 cellpadding=4`. Bases tables match, with raised headers.
+- **Oldschool tables:** raised outer border, sunken cells, cell spacing like `border=1 cellpadding=4`.
+- **Bases:** tables match, with raised headers, silver group bars and footer, sunken total cells and a row hover tint. Cards are little windows with a title bar.
 - **Infobox callouts:** `> [!info]` callouts float right as small windows.
   - `> [!info|normal]` keeps one inline
   - `> [!info|left]` floats it left
   - any callout can float with `|right` or `|left`
+  - in editing view they sit full width
 - **Callout colors:** navy by default, green for tip and success, teal for question, maroon for warning, danger, failure and bug. Their aliases (`hint`, `faq`, `error` and so on) match.
 - **Checkboxes:** square boxes with a pixel checkmark, plus pixel icons for `[/]` `[-]` `[>]` `[<]` `[!]` `[?]` `[*]` `[i]`.
 - **Controls:** square sunken toggles (navy when on), bevelled slider thumbs, bevelled close buttons, navy scrollbar thumbs, red Delete buttons, dotted focus lines on buttons and bevelled `<kbd>` keys.
 - **Windows and popups:** dialogs, notices and page previews are small windows with a navy title bar, and tooltips are classic pale yellow (olive in dark mode).
 - **Canvas and new tab:** cards look like little windows, and the controls and new tab buttons are bevelled.
-- **Editing view:** tags, highlights, code blocks and `## H2` rules match reading view.
+- **Editing view:** tags, highlights, code blocks, `## H2` rules and callout title bars match reading view.
 - **Mobile built in:** on iPhone and iPad it squares Obsidian's rounded controls, makes the top bar one sunken panel, scrolls wide tables sideways, and folds Properties until tapped. Desktop is unaffected by these rules.
 
 ## Screenshots
@@ -49,7 +51,7 @@ You can view this theme on the Obsidian Community page here: ```https://communit
 
 - **Accent color:** the theme uses its own navy/blue.
 - **Fonts:** No fonts are embedded in this theme.
-- **Plugins:** Dataview tables and Hover Editor previews are styled to match.
+- **Plugins:** Kanban, Calendar, Tasks, Dataview, Omnisearch, Admonition, Linter, Style Settings, Templater and Hover Editor are styled to match.
 - **Tested and used on:** Desktop Linux Mint, Windows 11 and iOS (iPhone and iPad mini).
     - *macOS and Android should work but haven't been tested.*
 
