@@ -6,11 +6,11 @@ Only the latest release of Classic-Web gets fixes. If you're on an older version
 
 ## What the theme does
 
-Classic-Web is a CSS-only Obsidian theme.
+Classic-Web is a CSS-only Obsidian theme. its pixel icons are drawn inside `theme.css` itself
 
 - runs no scripts
 - collects no data and has no tracking
-- loads nothing from the internet (its pixel icons are drawn inside `theme.css` itself)
+- loads nothing from the internet
 
 ## Reporting a vulnerability
 
