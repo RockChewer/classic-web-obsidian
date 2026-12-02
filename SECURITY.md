@@ -4,7 +4,7 @@
 
 Only the latest release of Classic-Web gets fixes. If you're on an older version, update first: Settings → Appearance → Themes → Check for updates.
 
-## What the theme does
+## CSS Only Theme
 
 Classic-Web is a CSS-only Obsidian theme. its pixel icons are drawn inside `theme.css` itself
 
