@@ -23,7 +23,7 @@ You can view this theme on the Obsidian Community page here: ```https://communit
   - in editing view they sit full width
 - **Callout colors:** navy by default, green for tip and success, teal for question, maroon for warning, danger, failure and bug. Their aliases (`hint`, `faq`, `error` and so on) match.
 - **Checkboxes:** square boxes with a pixel checkmark, plus pixel icons for `[/]` `[-]` `[>]` `[<]` `[!]` `[?]` `[*]` `[i]`.
-- **Controls:** square sunken toggles (navy when on), bevelled slider thumbs, bevelled close buttons, navy scrollbar thumbs, red Delete buttons, dotted focus lines on buttons and bevelled `<kbd>` keys.
+- **Controls:** pixel window buttons (Windows and Linux), square sunken toggles (navy when on), round pixel radio buttons, bevelled slider thumbs, bevelled close buttons, navy scrollbar thumbs with arrow buttons, red Delete buttons, dotted focus lines on buttons and bevelled `<kbd>` keys.
 - **Windows and popups:** dialogs, notices and page previews are small windows with a navy title bar, and tooltips are classic pale yellow (olive in dark mode).
 - **Canvas and new tab:** cards look like little windows, and the controls and new tab buttons are bevelled.
 - **Editing view:** tags, highlights, code blocks, `## H2` rules and callout title bars match reading view.
@@ -51,7 +51,7 @@ You can view this theme on the Obsidian Community page here: ```https://communit
 
 - **Accent color:** the theme uses its own navy/blue.
 - **Fonts:** No fonts are embedded in this theme.
-- **Plugins:** Kanban, Calendar, Tasks, Dataview, Omnisearch, Admonition, Linter, Style Settings, Templater and Hover Editor are styled to match.
+- **Plugins:** Kanban, Calendar, Tasks, Dataview, Omnisearch, Admonition, Linter, Style Settings, Templater, Hover Editor, Editing Toolbar, Spaced Repetition, Git, File Explorer Note Count, Better Word Count and Dragger are styled to match.
 - **Tested and used on:** Desktop Linux Mint, Windows 11 and iOS (iPhone and iPad mini).
     - *macOS and Android should work but haven't been tested.*
 
