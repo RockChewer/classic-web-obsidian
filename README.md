@@ -22,6 +22,9 @@ You can view this theme on the Obsidian Community page here: ```https://communit
   - any callout can float with `|right` or `|left`
   - in editing view they sit full width
 - **Callout colors:** navy by default, green for tip and success, teal for question, maroon for warning, danger, failure and bug. Their aliases (`hint`, `faq`, `error` and so on) match.
+- **Code windows:** code blocks are little windows with an "untitled" title bar and a File / Edit / Search / Help menu bar, in reading and editing view.
+- **Photo frames:** images sit in a raised frame with a small hard shadow, like a photo on an old homepage.
+- **Pixel icons:** each file type in the file list has its own icon (notes, HTML, PDF, images, audio, video, canvas and bases), open folders show an open folder, and the sidebar tabs and ribbon use pixel icons too.
 - **Checkboxes:** square boxes with a pixel checkmark, plus pixel icons for `[/]` `[-]` `[>]` `[<]` `[!]` `[?]` `[*]` `[i]`.
 - **Controls:** pixel window buttons (Windows and Linux), square sunken toggles (navy when on), round pixel radio buttons, bevelled slider thumbs, bevelled close buttons, navy scrollbar thumbs with arrow buttons, red Delete buttons, dotted focus lines on buttons and bevelled `<kbd>` keys.
 - **Windows and popups:** dialogs, notices and page previews are small windows with a navy title bar, and tooltips are classic pale yellow (olive in dark mode).
@@ -49,6 +52,7 @@ You can view this theme on the Obsidian Community page here: ```https://communit
 
 ## Notes
 
+- **Style Settings:** with the [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) plugin you can turn off the file-type icons, the pixel sidebar and ribbon icons, or the code windows, and pick raised, thin or no image frames. Without the plugin everything stays on.
 - **Accent color:** the theme uses its own navy/blue.
 - **Fonts:** No fonts are embedded in this theme.
 - **Plugins:** Kanban, Calendar, Tasks, Dataview, Omnisearch, Admonition, Linter, Style Settings, Templater, Hover Editor, Editing Toolbar, Spaced Repetition, Git, File Explorer Note Count, Better Word Count and Dragger are styled to match.
