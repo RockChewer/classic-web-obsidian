@@ -27,8 +27,10 @@ You can view this theme on the Obsidian Community page here: ```https://communit
 - **Photo frames:** images sit in a raised frame with a small hard shadow, like a photo on an old homepage.
 - **Pixel icons:** each file type in the file list has its own icon (notes, HTML, PDF, images, audio, video, canvas and bases), open folders show an open folder, and the sidebar tabs and ribbon use pixel icons too.
 - **Checkboxes:** square boxes with a pixel checkmark, plus pixel icons for `[/]` `[-]` `[>]` `[<]` `[!]` `[?]` `[*]` `[i]`.
-- **Controls:** pixel window buttons (Windows and Linux), square sunken toggles (navy when on), round pixel radio buttons, bevelled slider thumbs, bevelled close buttons, navy scrollbar thumbs with arrow buttons, red Delete buttons, dotted focus lines on buttons and bevelled `<kbd>` keys.
+- **Controls:** pixel window buttons (Windows and Linux), square sunken toggles (navy when on), round pixel radio buttons, bevelled slider thumbs, bevelled close buttons, square clear buttons with a pixel cross, square colour wells, navy scrollbar thumbs with arrow buttons, red Delete buttons, dotted focus lines on buttons and bevelled `<kbd>` keys.
 - **Windows and popups:** dialogs, notices and page previews are small windows with a navy title bar, and tooltips are classic pale yellow (olive in dark mode).
+- **Search and Settings:** the find and replace bar (Ctrl+F) is a silver toolbar with bevelled buttons, the search pane's options sit in an etched group box, and hotkeys in Settings and the command palette are drawn as raised keys.
+- **Graph view:** navy dots on light, teal on dark, with grey link lines.
 - **Canvas and new tab:** cards look like little windows, and the controls and new tab buttons are bevelled.
 - **Editing view:** tags, highlights, code blocks, `## H2` rules and callout title bars match reading view.
 - **Mobile built in:** on iPhone and iPad it squares Obsidian's rounded controls, makes the top bar one sunken panel, scrolls wide tables sideways, and folds Properties until tapped. Desktop is unaffected by these rules.

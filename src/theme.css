@@ -911,6 +911,142 @@ textarea:focus-visible:not(#cw) {
   outline-offset: 0;
 }
 
+/* In-note search and replace (Ctrl+F, Ctrl+H): a raised silver toolbar strip with bevelled buttons */
+/* stronger selector: Obsidian's clickable-icon hover and active rules are stronger */
+.document-search-container:not(#cw) {
+  background-color: var(--cw-face);
+  box-shadow: var(--cw-raised);
+  border: none;
+  border-radius: 0;
+  color: var(--cw-ink);
+}
+.document-search-buttons, .document-replace-buttons { gap: 4px; }
+.document-search-close-button { margin-inline-start: 6px; }
+.document-search-container :is(.document-search-button, .document-search-close-button):not(#cw) {
+  background-color: var(--cw-face);
+  box-shadow: var(--cw-raised);
+  border-radius: 0;
+  color: var(--cw-ink);
+  height: 26px;
+  min-width: 30px;
+  justify-content: center;
+}
+.document-search-container :is(.document-search-button, .document-search-close-button):hover:not(#cw) { background-color: var(--cw-face-hover); }
+.document-search-container :is(.document-search-button, .document-search-close-button):active:not(#cw) { box-shadow: var(--cw-sunken); }
+.document-search-container :is(.document-search-button, .document-search-close-button):focus-visible:not(#cw) {
+  outline: 1px dotted var(--cw-ink);
+  outline-offset: -5px;
+}
+.document-search-container .svg-icon:not(#cw) { color: var(--cw-ink); }
+.document-search-count:not(#cw) { color: var(--cw-ink-soft); }
+
+/* Search pane: a bevelled Search settings button (pressed in while the options are open), Match case
+   pressed in when on, the options in an etched group box, and the result count as a raised menu button */
+.search-row > .clickable-icon:not(#cw) {
+  background-color: var(--cw-face);
+  box-shadow: var(--cw-raised);
+  border-radius: 0;
+  color: var(--cw-ink);
+}
+.search-row > .clickable-icon:hover:not(#cw) { background-color: var(--cw-face-hover); }
+.search-row > .clickable-icon:is(.is-active, :active):not(#cw) { background-color: var(--cw-face); box-shadow: var(--cw-sunken); }
+.search-input-container .input-right-decorator.clickable-icon:not(#cw) { border-radius: 0; color: var(--cw-ink-soft); }
+.search-input-container .input-right-decorator.clickable-icon:hover:not(#cw) { background-color: var(--cw-face-hover); box-shadow: var(--cw-raised); color: var(--cw-ink); }
+.search-input-container .input-right-decorator.clickable-icon.is-active:not(#cw) { background-color: var(--cw-face); box-shadow: var(--cw-sunken); color: var(--cw-ink); }
+.search-params:not(#cw) {
+  border: 1px solid var(--cw-shadow);
+  box-shadow: 1px 1px 0 var(--cw-light), inset 1px 1px 0 var(--cw-light);
+  margin: 0 12px 8px;
+  padding: 8px 8px 0;
+}
+.search-results-result-count:not(#cw) { border-radius: 0; color: var(--cw-ink); }
+.search-results-result-count:hover:not(#cw) { background-color: var(--cw-face-hover); box-shadow: var(--cw-raised); }
+.search-results-result-count:active:not(#cw) { box-shadow: var(--cw-sunken); }
+:is(.search-row > .clickable-icon, .search-results-result-count):focus-visible:not(#cw) {
+  outline: 1px dotted var(--cw-ink);
+  outline-offset: -4px;
+}
+
+/* Settings window: square bevelled filter buttons (pressed in when chosen), hotkeys as raised keycaps,
+   and the small icon buttons (reset, add, menu, folder) raised on hover and pressed in when clicked */
+.setting-group-search:not(#cw) { background-color: transparent; }
+.setting-group-filter:not(#cw) {
+  border: none;
+  border-radius: 0;
+  background-color: var(--cw-face);
+  box-shadow: var(--cw-raised);
+  color: var(--cw-ink);
+}
+.setting-group-filter:hover:not(#cw) { background-color: var(--cw-face-hover); }
+.setting-group-filter.is-active:not(#cw) { background-color: var(--cw-face); box-shadow: var(--cw-sunken); color: var(--cw-ink); font-weight: var(--font-normal); }
+.setting-group-filter.mod-error:not(#cw) { color: #a00000; }
+.theme-dark .setting-group-filter.mod-error:not(#cw) { color: #ff9a9a; }
+.setting-group-filter-badge:not(#cw) { border-radius: 0; }
+.setting-hotkey:not(.mod-empty):not(#cw) { background-color: var(--cw-face); box-shadow: var(--cw-raised); color: var(--cw-ink); }
+.setting-hotkey.mod-empty:not(#cw) { background-color: transparent; color: var(--cw-ink-soft); }
+.setting-hotkey-icon:not(#cw) { border-radius: 0; }
+.vertical-tab-content .clickable-icon:not(#cw) { border-radius: 0; }
+.vertical-tab-content .clickable-icon:not(.is-disabled):hover:not(#cw) { background-color: var(--cw-face-hover); box-shadow: var(--cw-raised); }
+.vertical-tab-content .clickable-icon:not(.is-disabled):active:not(#cw) { box-shadow: var(--cw-sunken); }
+
+/* Command palette hotkeys: raised keycaps, like the ones in Settings */
+.suggestion-hotkey:not(#cw) { border-radius: 0; background-color: var(--cw-face); box-shadow: var(--cw-raised); color: var(--cw-ink); }
+
+/* Clear and close buttons in search fields and the palette: a small square button with a plain cross,
+   in place of the round circled cross */
+.search-input-clear-button::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  background-color: var(--cw-face);
+  box-shadow: var(--cw-raised);
+}
+.search-input-clear-button:active::before { box-shadow: var(--cw-sunken); }
+.search-input-clear-button:hover::before { background-color: var(--cw-face-hover); }
+.search-input-clear-button::after {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  background-color: var(--cw-ink);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' shape-rendering='crispEdges'%3E%3Cpath d='M1 1h2v1h-2zM7 1h2v1h-2zM2 2h2v1h-2zM6 2h2v1h-2zM3 3h4v1h-4zM4 4h2v2h-2zM3 6h4v1h-4zM2 7h2v1h-2zM6 7h2v1h-2zM1 8h2v1h-2zM7 8h2v1h-2z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' shape-rendering='crispEdges'%3E%3Cpath d='M1 1h2v1h-2zM7 1h2v1h-2zM2 2h2v1h-2zM6 2h2v1h-2zM3 3h4v1h-4zM4 4h2v2h-2zM3 6h4v1h-4zM2 7h2v1h-2zM6 7h2v1h-2zM1 8h2v1h-2zM7 8h2v1h-2z'/%3E%3C/svg%3E");
+}
+.search-input-clear-button:not(#cw) { border-radius: 0; }
+
+/* Graph view: navy dots on light, teal on dark, the open note in red, darker link lines */
+.theme-light {
+  --graph-node: #000080;
+  --graph-line: #a0a0a0;
+  --graph-text: #000000;
+  --graph-node-focused: #d00000;
+  --graph-node-unresolved: #808080;
+  --graph-node-tag: #008000;
+  --graph-node-attachment: #808000;
+}
+.theme-dark {
+  --graph-node: #00d7d7;
+  --graph-line: #4a4a4a;
+  --graph-text: #e6e6e6;
+  --graph-node-focused: #ff6b6b;
+  --graph-node-unresolved: #7a7a7a;
+  --graph-node-tag: #55d655;
+  --graph-node-attachment: #d6d655;
+}
+
+/* Colour pickers (accent colour and others): a square sunken colour well */
+input[type="color"]:not(#cw) {
+  border-radius: 0;
+  padding: 3px;
+  background-color: var(--cw-face);
+  box-shadow: var(--cw-sunken);
+}
+input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+input[type="color"]::-webkit-color-swatch { border: 1px solid var(--cw-ink); border-radius: 0; }
+
 /* Page preview: the title bar goes across the top, not down the side */
 .popover.hover-popover:not(.hover-editor):not(#cw) { flex-direction: column; }
 .popover.hover-popover:not(.hover-editor)::before { flex: none; }
