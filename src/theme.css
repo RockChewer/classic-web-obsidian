@@ -890,6 +890,8 @@ input[type="checkbox"]:checked:not(#cw)::after,
 }
 .multi-select-pill-content, .multi-select-pill-remove-button { color: var(--cw-ink); }
 .multi-select-pill.is-invalid .multi-select-pill-content { color: var(--text-error); }
+/* list pills (aliases and other lists): Obsidian removes the side padding, but here they have a visible box */
+.metadata-property-value:not([data-property-type="tags"]) .multi-select-pill { --pill-padding-x: 6px; }
 
 /* Default and delete buttons */
 /* stronger selector: must beat the button rule */
@@ -927,10 +929,11 @@ textarea:focus-visible:not(#cw) {
   box-shadow: var(--cw-raised);
   border-radius: 0;
   color: var(--cw-ink);
-  height: 26px;
   min-width: 30px;
   justify-content: center;
 }
+/* desktop only: phones and tablets keep Obsidian's taller touch buttons */
+body:not(.is-mobile) .document-search-container :is(.document-search-button, .document-search-close-button) { height: 26px; align-self: center; }
 .document-search-container :is(.document-search-button, .document-search-close-button):hover:not(#cw) { background-color: var(--cw-face-hover); }
 .document-search-container :is(.document-search-button, .document-search-close-button):active:not(#cw) { box-shadow: var(--cw-sunken); }
 .document-search-container :is(.document-search-button, .document-search-close-button):focus-visible:not(#cw) {
@@ -939,9 +942,16 @@ textarea:focus-visible:not(#cw) {
 }
 .document-search-container .svg-icon:not(#cw) { color: var(--cw-ink); }
 .document-search-count:not(#cw) { color: var(--cw-ink-soft); }
+/* Light mode: the current match. Obsidian blends it with "darken", which hides white text on a navy title bar;
+   a navy ring inside a yellow one shows on both the page and the bar */
+.theme-light .cm-s-obsidian span.obsidian-search-match-highlight,
+.theme-light .markdown-rendered .search-highlight > div.is-active {
+  box-shadow: 0 0 0 2px var(--cw-accent), 0 0 0 4px var(--cw-mark);
+  mix-blend-mode: normal;
+}
 
 /* Search pane: a bevelled Search settings button (pressed in while the options are open), Match case
-   pressed in when on, the options in an etched group box, and the result count as a raised menu button */
+   pressed in when on, the options in an etched group box, and the result count raised on hover */
 .search-row > .clickable-icon:not(#cw) {
   background-color: var(--cw-face);
   box-shadow: var(--cw-raised);
@@ -955,6 +965,7 @@ textarea:focus-visible:not(#cw) {
 .search-input-container .input-right-decorator.clickable-icon.is-active:not(#cw) { background-color: var(--cw-face); box-shadow: var(--cw-sunken); color: var(--cw-ink); }
 .search-params:not(#cw) {
   border: 1px solid var(--cw-shadow);
+  border-radius: 0;
   box-shadow: 1px 1px 0 var(--cw-light), inset 1px 1px 0 var(--cw-light);
   margin: 0 12px 8px;
   padding: 8px 8px 0;
@@ -1017,7 +1028,8 @@ textarea:focus-visible:not(#cw) {
 }
 .search-input-clear-button:not(#cw) { border-radius: 0; }
 
-/* Graph view: navy dots on light, teal on dark, the open note in red, darker link lines */
+/* Graph view: navy dots on light, teal on dark, slightly stronger link lines.
+   The focused colour is set, but Obsidian 1.15 doesn't use it for the open note */
 .theme-light {
   --graph-node: #000080;
   --graph-line: #a0a0a0;
@@ -1045,7 +1057,7 @@ input[type="color"]:not(#cw) {
   box-shadow: var(--cw-sunken);
 }
 input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
-input[type="color"]::-webkit-color-swatch { border: 1px solid var(--cw-ink); border-radius: 0; }
+input[type="color"]::-webkit-color-swatch { max-width: 100%; height: 100%; border: 1px solid var(--cw-ink); border-radius: 0; box-shadow: none; }
 
 /* Page preview: the title bar goes across the top, not down the side */
 .popover.hover-popover:not(.hover-editor):not(#cw) { flex-direction: column; }
@@ -1107,7 +1119,8 @@ body { --bases-cards-radius: 0; --bases-table-container-border-radius: 0; }
   border: 1px solid;
   border-color: var(--cw-shadow) var(--cw-light) var(--cw-light) var(--cw-shadow);
 }
-.bases-view .bases-tbody .bases-tr:nth-child(even) .bases-td { background-color: var(--cw-row); }
+/* stripes sit on the table body: Obsidian loads and unloads rows while scrolling, so nth-child would flip them */
+.bases-view .bases-tbody { background-image: repeating-linear-gradient(to bottom, transparent 0 var(--bases-table-row-height), var(--cw-row) var(--bases-table-row-height) calc(var(--bases-table-row-height) * 2)); }
 .bases-cards-item { border-radius: 0; box-shadow: var(--cw-raised); background-color: var(--cw-face); border: none; }
 .bases-cards-item:hover { box-shadow: var(--cw-raised), 2px 2px 0 rgba(0, 0, 0, 0.35); }
 
@@ -1183,6 +1196,8 @@ body:not(.is-mobile) .setting-items {
   box-shadow: inset 1px 1px var(--cw-light), 1px 1px var(--cw-shadow);
   border-radius: 0;
 }
+/* a list under a filter box: Obsidian drops its top line */
+body:not(.is-mobile) .setting-group-search + .setting-items:not(#cw) { border-top: 1px solid var(--cw-shadow); }
 
 /* table headers stay silver on hover (Obsidian clears every other one) */
 .markdown-rendered thead tr > th:nth-child(n) { background-color: var(--cw-face); }

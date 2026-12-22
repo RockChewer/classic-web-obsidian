@@ -1062,6 +1062,10 @@ input[type="checkbox"]:checked:not(#cw)::after,
   color: var(--text-error);
 }
 
+.metadata-property-value:not([data-property-type="tags"]) .multi-select-pill {
+  --pill-padding-x: 6px;
+}
+
 button.mod-cta:not(.clickable-icon):not(#cw) {
   outline: 1px solid var(--cw-dark);
   font-weight: 700;
@@ -1112,9 +1116,13 @@ textarea:focus-visible:not(#cw) {
   box-shadow: var(--cw-raised);
   border-radius: 0;
   color: var(--cw-ink);
-  height: 26px;
   min-width: 30px;
   justify-content: center;
+}
+
+body:not(.is-mobile) .document-search-container :is(.document-search-button, .document-search-close-button) {
+  height: 26px;
+  align-self: center;
 }
 
 .document-search-container :is(.document-search-button, .document-search-close-button):hover:not(#cw) {
@@ -1136,6 +1144,12 @@ textarea:focus-visible:not(#cw) {
 
 .document-search-count:not(#cw) {
   color: var(--cw-ink-soft);
+}
+
+.theme-light .cm-s-obsidian span.obsidian-search-match-highlight,
+.theme-light .markdown-rendered .search-highlight > div.is-active {
+  box-shadow: 0 0 0 2px var(--cw-accent), 0 0 0 4px var(--cw-mark);
+  mix-blend-mode: normal;
 }
 
 .search-row > .clickable-icon:not(#cw) {
@@ -1173,6 +1187,7 @@ textarea:focus-visible:not(#cw) {
 
 .search-params:not(#cw) {
   border: 1px solid var(--cw-shadow);
+  border-radius: 0;
   box-shadow: 1px 1px 0 var(--cw-light), inset 1px 1px 0 var(--cw-light);
   margin: 0 12px 8px;
   padding: 8px 8px 0;
@@ -1332,8 +1347,11 @@ input[type="color"]::-webkit-color-swatch-wrapper {
 }
 
 input[type="color"]::-webkit-color-swatch {
+  max-width: 100%;
+  height: 100%;
   border: 1px solid var(--cw-ink);
   border-radius: 0;
+  box-shadow: none;
 }
 
 .popover.hover-popover:not(.hover-editor):not(#cw) {
@@ -1432,8 +1450,8 @@ body {
   border-color: var(--cw-shadow) var(--cw-light) var(--cw-light) var(--cw-shadow);
 }
 
-.bases-view .bases-tbody .bases-tr:nth-child(even) .bases-td {
-  background-color: var(--cw-row);
+.bases-view .bases-tbody {
+  background-image: repeating-linear-gradient(to bottom, transparent 0 var(--bases-table-row-height), var(--cw-row) var(--bases-table-row-height) calc(var(--bases-table-row-height) * 2));
 }
 
 .bases-cards-item {
@@ -1563,6 +1581,10 @@ body:not(.is-mobile) .setting-items {
   border-color: var(--cw-shadow) var(--cw-light) var(--cw-light) var(--cw-shadow);
   box-shadow: inset 1px 1px var(--cw-light), 1px 1px var(--cw-shadow);
   border-radius: 0;
+}
+
+body:not(.is-mobile) .setting-group-search + .setting-items:not(#cw) {
+  border-top: 1px solid var(--cw-shadow);
 }
 
 .markdown-rendered thead tr > th:nth-child(n) {
