@@ -23,13 +23,14 @@ You can view this theme on the Obsidian Community page here: ```https://communit
   - a callout that doesn't float starts below a floating one
   - in editing view and narrow windows they sit full width
 - **Callout colors:** navy by default, green for tip and success, teal for question, maroon for warning, danger, failure and bug. Their aliases (`hint`, `faq`, `error` and so on) match, and `[!to-do]` / `[!to do]` work like `[!todo]`. Info, question, warning, error and tip callouts get pixel icons on the title bar.
-- **Code windows:** code blocks are little windows with an "untitled" title bar and a File / Edit / Search / Help menu bar, in reading and editing view.
-- **Photo frames:** images sit in a raised frame with a small hard shadow, like a photo on an old homepage.
+- **Code windows:** code blocks are little windows with an "untitled" title bar and a File / Edit / Search / Help menu bar, in reading and editing view. On desktop the copy button sits in the title bar.
+- **Photo frames:** images sit in a square raised frame with a small hard shadow, like a photo on an old homepage.
+- **Footnotes:** on Obsidian 1.16, footnote numbers are small square raised buttons.
 - **Pixel icons:** each file type in the file list has its own icon (notes, HTML, PDF, images, audio, video, canvas and bases), open folders show an open folder, and the sidebar tabs and ribbon use pixel icons too.
 - **Checkboxes:** square boxes with a pixel checkmark, plus pixel icons for `[/]` `[-]` `[>]` `[<]` `[!]` `[?]` `[*]` `[i]`.
 - **Controls:** pixel window buttons (Windows and Linux), square sunken toggles (navy when on), round pixel radio buttons, bevelled slider thumbs, bevelled close buttons, square clear buttons with a pixel cross, square colour wells, navy scrollbar thumbs with arrow buttons, red Delete buttons, dotted focus lines on buttons and bevelled `<kbd>` keys.
-- **Windows and popups:** dialogs, notices and page previews are small windows with a navy title bar, and tooltips are classic pale yellow (olive in dark mode).
-- **Search and Settings:** the find and replace bar (Ctrl+F) is a silver toolbar with bevelled buttons, the search pane's options sit in an etched group box, and hotkeys in Settings and the command palette are drawn as raised keys.
+- **Windows and popups:** dialogs, notices and page previews are small windows with a navy title bar, and tooltips are classic pale yellow (olive in dark mode). On Obsidian 1.16 the date and time picker matches the menus, with bevelled month arrows.
+- **Search and Settings:** the find and replace bar (Ctrl+F) is a silver toolbar with bevelled buttons, the search pane has bevelled buttons, and hotkeys in Settings and the command palette are drawn as raised keys. The sort and Filter buttons in the community themes and plugins browser are bevelled too.
 - **Graph view:** navy dots on light, teal on dark, with grey link lines.
 - **Canvas and new tab:** cards look like little windows, and the controls and new tab buttons are bevelled.
 - **Editing view:** tags, highlights, code blocks, `## H2` rules and callout title bars match reading view.

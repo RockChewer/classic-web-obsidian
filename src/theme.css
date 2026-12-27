@@ -145,7 +145,7 @@ body {
   --background-modifier-form-field: var(--cw-light);
   --text-normal: var(--cw-ink);
   --text-muted: var(--cw-ink-soft);
-  --text-faint: #6b6b6b;
+  --text-faint: #4a4a4a;
   --text-on-accent: #ffffff;
   --text-selection: rgba(0, 0, 128, 0.25);
   --interactive-accent: var(--cw-accent);
@@ -195,7 +195,7 @@ body {
   --background-modifier-form-field: #262626;
   --text-normal: var(--cw-ink);
   --text-muted: var(--cw-ink-soft);
-  --text-faint: #8f8f8f;
+  --text-faint: #a8a8a8;
   --text-on-accent: #ffffff;
   --text-selection: rgba(10, 74, 160, 0.55);
   --interactive-accent: #0a4aa0;
@@ -517,10 +517,10 @@ input[type="checkbox"]:not(#cw), .task-list-item-checkbox:not(#cw) {
 
 /* menus, modals, popovers: raised windows with a title bar look */
 /* stronger selector: Obsidian's modal/menu container rules are stronger */
-.menu, .modal, .prompt, .popover, .suggestion-container {
+.menu, .modal, .prompt, .popover, .suggestion-container, .date-input-popup {
   font-family: var(--cw-font-ui);
 }
-.menu:not(#cw), .modal:not(#cw), .prompt:not(#cw), .popover:not(#cw), .suggestion-container:not(#cw) {
+.menu:not(#cw), .modal:not(#cw), .prompt:not(#cw), .popover:not(#cw), .suggestion-container:not(#cw), .date-input-popup:not(#cw) {
   background-color: var(--cw-face);
   box-shadow: var(--cw-raised), 2px 2px 0 rgba(0, 0, 0, 0.35);
   border: none;
@@ -597,13 +597,12 @@ a.tag:not(#cw), .cm-hashtag:not(#cw) {
   background-color: var(--cw-face);
   box-shadow: var(--cw-raised);
   border-radius: 0;
-  width: 26px;
-  height: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0;
 }
+/* desktop only: phones and tablets keep Obsidian's bigger touch size */
+:where(body:not(.is-mobile)) :is(.modal-header-button:not(.mod-cta), .modal-close-button) { width: 26px; height: 24px; padding: 0; }
 .modal-header-button:not(.mod-cta):not(#cw),
 .modal-close-button:not(#cw) {
   color: var(--cw-ink);
@@ -635,6 +634,7 @@ body {
   --slider-thumb-radius: 0;
   --slider-thumb-width: 11px;
   --slider-thumb-height: 21px;
+  /* Obsidian 1.15 only (removed in 1.16): delete these two when minAppVersion is 1.16 */
   --slider-thumb-y: -8px;
   --slider-thumb-border-width: 0px;
 }
@@ -963,6 +963,7 @@ body:not(.is-mobile) .document-search-container :is(.document-search-button, .do
 .search-input-container .input-right-decorator.clickable-icon:not(#cw) { border-radius: 0; color: var(--cw-ink-soft); }
 .search-input-container .input-right-decorator.clickable-icon:hover:not(#cw) { background-color: var(--cw-face-hover); box-shadow: var(--cw-raised); color: var(--cw-ink); }
 .search-input-container .input-right-decorator.clickable-icon.is-active:not(#cw) { background-color: var(--cw-face); box-shadow: var(--cw-sunken); color: var(--cw-ink); }
+/* Obsidian 1.15 only (1.16 moved these options into a menu): delete when minAppVersion is 1.16 */
 .search-params:not(#cw) {
   border: 1px solid var(--cw-shadow);
   border-radius: 0;
@@ -1795,7 +1796,7 @@ body:not(.is-phone) .modal.mod-settings .vertical-tab-header:not(#cw) { box-shad
 .checkbox-container:not(.is-enabled):not(.is-disabled):hover { background-image: linear-gradient(var(--background-modifier-hover), var(--background-modifier-hover)); }
 
 /* dark mode: links turn a darker blue on hover */
-.theme-dark { --cw-link-hover: #5b8fe6; }
+.theme-dark { --cw-link-hover: #a9cbff; }
 
 /* Properties: the outline around a pointed-at or focused row is square */
 body { --metadata-property-radius: 0; --metadata-property-radius-hover: 0; --metadata-property-radius-focus: 0; }
@@ -2111,14 +2112,14 @@ body:not(.is-mobile):where(:not(.cw-no-status-strip)) .status-bar:not(#cw) { lef
 :where(body:not(.cw-no-filetype-icons)) .nav-folder:not(.is-collapsed) > .nav-folder-title .nav-folder-title-content::before { background-image: var(--cw-px-folder-open); }
 
 /* Sidebar tabs and ribbon: pixel icons in place of the line icons (matched by icon name, so any language) */
-:where(body:not(.cw-no-pixel-ui-icons)) :is(.workspace-tab-header-inner-icon, .side-dock-ribbon-action) > svg.svg-icon:is(.lucide-folder-closed, .lucide-search, .lucide-bookmark, .lucide-list, .lucide-tags, .links-coming-in, .links-going-out, .lucide-archive, .lucide-file-search, .lucide-git-fork, .lucide-layout-dashboard, .lucide-calendar, .lucide-files, .lucide-terminal, .lucide-layout-list) {
+:where(body:not(.cw-no-pixel-ui-icons)) :is(.workspace-tab-header-inner-icon, .side-dock-ribbon-action) > svg.svg-icon:is(.lucide-folder-closed, .lucide-search, .lucide-bookmark, .lucide-list, .lucide-tags, .links-coming-in, .links-going-out, .lucide-archive, .lucide-file-search, .lucide-git-fork, .lucide-layout-dashboard, .lucide-calendar, .lucide-files, .insert-template-ribbon, .lucide-terminal, .command-palette-ribbon, .lucide-layout-list) {
   width: 16px;
   height: 16px;
   background-repeat: no-repeat;
   background-position: center;
   background-size: 16px 16px;
 }
-:where(body:not(.cw-no-pixel-ui-icons)) :is(.workspace-tab-header-inner-icon, .side-dock-ribbon-action) > svg.svg-icon:is(.lucide-folder-closed, .lucide-search, .lucide-bookmark, .lucide-list, .lucide-tags, .links-coming-in, .links-going-out, .lucide-archive, .lucide-file-search, .lucide-git-fork, .lucide-layout-dashboard, .lucide-calendar, .lucide-files, .lucide-terminal, .lucide-layout-list) > * { display: none; }
+:where(body:not(.cw-no-pixel-ui-icons)) :is(.workspace-tab-header-inner-icon, .side-dock-ribbon-action) > svg.svg-icon:is(.lucide-folder-closed, .lucide-search, .lucide-bookmark, .lucide-list, .lucide-tags, .links-coming-in, .links-going-out, .lucide-archive, .lucide-file-search, .lucide-git-fork, .lucide-layout-dashboard, .lucide-calendar, .lucide-files, .insert-template-ribbon, .lucide-terminal, .command-palette-ribbon, .lucide-layout-list) > * { display: none; }
 :where(body:not(.cw-no-pixel-ui-icons)) :is(.workspace-tab-header-inner-icon, .side-dock-ribbon-action) > svg.svg-icon.lucide-folder-closed { background-image: var(--cw-px-folder); }
 :where(body:not(.cw-no-pixel-ui-icons)) :is(.workspace-tab-header-inner-icon, .side-dock-ribbon-action) > svg.svg-icon.lucide-search { background-image: var(--cw-px-search); }
 :where(body:not(.cw-no-pixel-ui-icons)) :is(.workspace-tab-header-inner-icon, .side-dock-ribbon-action) > svg.svg-icon.lucide-bookmark { background-image: var(--cw-px-bookmark); }
@@ -2131,8 +2132,9 @@ body:not(.is-mobile):where(:not(.cw-no-status-strip)) .status-bar:not(#cw) { lef
 :where(body:not(.cw-no-pixel-ui-icons)) :is(.workspace-tab-header-inner-icon, .side-dock-ribbon-action) > svg.svg-icon.lucide-git-fork { background-image: var(--cw-px-graph); }
 :where(body:not(.cw-no-pixel-ui-icons)) :is(.workspace-tab-header-inner-icon, .side-dock-ribbon-action) > svg.svg-icon.lucide-layout-dashboard { background-image: var(--cw-px-canvas); }
 :where(body:not(.cw-no-pixel-ui-icons)) :is(.workspace-tab-header-inner-icon, .side-dock-ribbon-action) > svg.svg-icon.lucide-calendar { background-image: var(--cw-px-calendar); }
-:where(body:not(.cw-no-pixel-ui-icons)) :is(.workspace-tab-header-inner-icon, .side-dock-ribbon-action) > svg.svg-icon.lucide-files { background-image: var(--cw-px-templates); }
-:where(body:not(.cw-no-pixel-ui-icons)) :is(.workspace-tab-header-inner-icon, .side-dock-ribbon-action) > svg.svg-icon.lucide-terminal { background-image: var(--cw-px-terminal); }
+/* 1.16 renamed the ribbon's template and command palette icons */
+:where(body:not(.cw-no-pixel-ui-icons)) :is(.workspace-tab-header-inner-icon, .side-dock-ribbon-action) > svg.svg-icon:is(.lucide-files, .insert-template-ribbon) { background-image: var(--cw-px-templates); }
+:where(body:not(.cw-no-pixel-ui-icons)) :is(.workspace-tab-header-inner-icon, .side-dock-ribbon-action) > svg.svg-icon:is(.lucide-terminal, .command-palette-ribbon) { background-image: var(--cw-px-terminal); }
 :where(body:not(.cw-no-pixel-ui-icons)) :is(.workspace-tab-header-inner-icon, .side-dock-ribbon-action) > svg.svg-icon.lucide-layout-list { background-image: var(--cw-px-base); }
 
 /* Code blocks: a window with a title bar and a menu bar */
@@ -2168,6 +2170,9 @@ body:not(.is-mobile):where(:not(.cw-no-status-strip)) .status-bar:not(#cw) { lef
 }
 :where(body:not(.cw-no-code-window)) .markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-begin:not(#cw) { position: relative; padding-top: 46px; }
 :where(body:not(.cw-no-code-window)) .markdown-rendered pre .copy-code-button:not(#cw) { top: 2px; right: 4px; z-index: 1; }
+/* desktop: small enough to sit inside the title bar; phones and tablets keep the bigger touch button */
+:where(body:not(.cw-no-code-window):not(.is-mobile)) .markdown-rendered pre .copy-code-button:not(#cw) { height: 18px; margin: 0; padding: 0 5px; }
+:where(body:not(.cw-no-code-window):not(.is-mobile)) .markdown-rendered pre .copy-code-button:not(#cw) .svg-icon { width: 12px; height: 12px; }
 /* Live Preview: Obsidian's language label sits in the title bar, in white */
 :where(body:not(.cw-no-code-window)) .markdown-source-view.mod-cm6 .HyperMD-codeblock-begin .code-block-flair:not(#cw),
 :where(body:not(.cw-no-code-window)) .markdown-source-view.mod-cm6 .HyperMD-codeblock-begin .code-block-flair:hover:not(#cw) {
@@ -2565,3 +2570,28 @@ body.is-phone .workspace-leaf-content .view-content > .markdown-source-view.mod-
   padding-left: 14px;
   padding-right: 14px;
 }
+
+/* Obsidian 1.16: footnote numbers as small raised buttons. The fallbacks and the border-width variable are 1.16's own:
+   on 1.15 they are missing, so [1] stays a plain underlined link there */
+body { --footnote-ref-radius: 0; --footnote-ref-background: var(--cw-face); --footnote-ref-background-hover: var(--cw-face-hover); }
+.footnote-ref a.footnote-link:not(#cw), .cm-s-obsidian.is-live-preview span.cm-footref-label.is-collapsed:not(#cw) { box-shadow: inset -1px -1px 0 var(--footnote-ref-border-width) var(--cw-dark), inset 1px 1px 0 var(--footnote-ref-border-width) var(--cw-light); }
+.footnote-ref a.footnote-link:not(#cw) { color: var(--footnote-ref-color, var(--link-color)); text-decoration-line: var(--footnote-ref-decoration, underline); }
+.theme-dark .markdown-rendered .footnote-ref a.footnote-link:hover { background-color: var(--footnote-ref-background-hover); }
+/* Community browser's sort and Filter buttons, and the date picker's month arrows (1.16): bevelled, pressed in when on */
+:is(.community-modal-search > button.clickable-icon, .date-picker-nav.clickable-icon):not(#cw) { background-color: var(--cw-face); border-radius: 0; box-shadow: var(--cw-raised); color: var(--cw-ink); opacity: 1; }
+:is(.community-modal-search > button.clickable-icon, .date-picker-nav.clickable-icon):hover:not(#cw) { background-color: var(--cw-face-hover); }
+:is(.community-modal-search > button.clickable-icon, .date-picker-nav.clickable-icon):is(.is-active, .has-active-menu, :active):not(#cw) { background-color: var(--cw-face); box-shadow: var(--cw-sunken); }
+:is(.community-modal-search > button.clickable-icon, .date-picker-nav.clickable-icon) :is(.text-button-icon, .svg-icon):not(#cw) { color: var(--cw-ink); }
+:is(.community-modal-search > button.clickable-icon, .date-picker-nav.clickable-icon):focus-visible:not(#cw) { outline: 1px dotted var(--cw-ink); outline-offset: -4px; }
+.date-picker-nav.clickable-icon { margin-inline-start: 4px; }
+
+/* Footnotes on the navy H1 bar: white on 1.15 (1.16 sets --footnote-ref-color and draws them as grey buttons) */
+.markdown-rendered h1 .footnote-ref a.footnote-link:not(#cw), .markdown-source-view .HyperMD-header-1 span.cm-footref:not(#cw) { color: var(--footnote-ref-color, #ffffff); }
+/* no grey button behind these on 1.16 either: plain source mode, and inline ^[notes] */
+.markdown-source-view:not(.is-live-preview) .HyperMD-header-1 span.cm-footref:not(#cw), .markdown-source-view .HyperMD-header-1 span.cm-footref.cm-inline-footnote:not(#cw) { color: #ffffff; }
+/* Image frames: square corners, also while an image is selected */
+body, .cm-editor.cm-focused .image-embed.is-selected:not(#cw), .cm-editor .image-embed.has-active-menu:not(#cw) { --image-radius: 0; }
+/* Phone and tablet drawers: the bottom fade matches the pane, not the silver frame */
+body.is-mobile .workspace-drawer .workspace-leaf-content:not(#cw)::after { background-image: linear-gradient(to top, var(--background-primary), transparent); }
+/* Tablet: the strip above the tab row is silver like the row */
+body.is-tablet .workspace-split.mod-root:not(#cw) { background-color: var(--cw-face); }
