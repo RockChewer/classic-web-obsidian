@@ -355,7 +355,8 @@ body {
 .cm-hmd-internal-link, .cm-link, .cm-url {
   color: var(--link-color);
 }
-.cm-hmd-internal-link, .cm-link, .cm-url, .markdown-rendered a.footnote-link { text-decoration: underline; }
+/* The :where() part is weak on purpose: 1.16's footnote buttons turn the underline off, 1.15's plain links keep it */
+.cm-hmd-internal-link, .cm-link, .cm-url, .markdown-rendered a.footnote-backref, :where(.markdown-rendered a).footnote-link { text-decoration: underline; }
 .markdown-rendered a:hover { color: var(--link-color-hover); --link-decoration-thickness: 2px; }
 .theme-dark .markdown-rendered a:hover { background-color: rgba(63, 114, 214, 0.14); }
 .markdown-rendered a.internal-link.is-unresolved { color: var(--link-unresolved-color); opacity: 1; }
@@ -2575,7 +2576,7 @@ body.is-phone .workspace-leaf-content .view-content > .markdown-source-view.mod-
    on 1.15 they are missing, so [1] stays a plain underlined link there */
 body { --footnote-ref-radius: 0; --footnote-ref-background: var(--cw-face); --footnote-ref-background-hover: var(--cw-face-hover); }
 .footnote-ref a.footnote-link:not(#cw), .cm-s-obsidian.is-live-preview span.cm-footref-label.is-collapsed:not(#cw) { box-shadow: inset -1px -1px 0 var(--footnote-ref-border-width) var(--cw-dark), inset 1px 1px 0 var(--footnote-ref-border-width) var(--cw-light); }
-.footnote-ref a.footnote-link:not(#cw) { color: var(--footnote-ref-color, var(--link-color)); text-decoration-line: var(--footnote-ref-decoration, underline); }
+.footnote-ref a.footnote-link:not(#cw) { color: var(--footnote-ref-color, var(--link-color)); }
 .theme-dark .markdown-rendered .footnote-ref a.footnote-link:hover { background-color: var(--footnote-ref-background-hover); }
 /* Community browser's sort and Filter buttons, and the date picker's month arrows (1.16): bevelled, pressed in when on */
 :is(.community-modal-search > button.clickable-icon, .date-picker-nav.clickable-icon):not(#cw) { background-color: var(--cw-face); border-radius: 0; box-shadow: var(--cw-raised); color: var(--cw-ink); opacity: 1; }

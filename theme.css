@@ -392,7 +392,7 @@ body {
   color: var(--link-color);
 }
 
-.cm-hmd-internal-link, .cm-link, .cm-url, .markdown-rendered a.footnote-link {
+.cm-hmd-internal-link, .cm-link, .cm-url, .markdown-rendered a.footnote-backref, :where(.markdown-rendered a).footnote-link {
   text-decoration: underline;
 }
 
@@ -3799,7 +3799,6 @@ body {
 
 .footnote-ref a.footnote-link:not(#cw) {
   color: var(--footnote-ref-color, var(--link-color));
-  text-decoration-line: var(--footnote-ref-decoration, underline);
 }
 
 .theme-dark .markdown-rendered .footnote-ref a.footnote-link:hover {
