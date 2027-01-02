@@ -1132,6 +1132,8 @@ body { --bases-cards-radius: 0; --bases-table-container-border-radius: 0; }
   border: 3px solid var(--cw-face);
   box-shadow: 0 0 0 1px var(--cw-shadow), 1px 1px 0 1px var(--cw-dark);
 }
+/* the bevel shadow vanishes on the dark canvas, so dark mode outlines cards with the bevel highlight; --zoom-multiplier keeps the line visible when zoomed out */
+:where(.theme-dark) .canvas-node:not(.canvas-node-group):not(.is-themed) .canvas-node-container { border-color: #505050; box-shadow: 0 0 0 calc(1px * var(--zoom-multiplier, 1)) var(--cw-light), 1px 1px 0 calc(1px * var(--zoom-multiplier, 1)) var(--cw-dark); }
 .canvas-node.is-themed:not(.canvas-node-group) .canvas-node-container { border-width: 3px; box-shadow: 1px 1px 0 1px var(--cw-dark); }
 .canvas-node.is-selected:not(.canvas-node-group) .canvas-node-container,
 .canvas-node.is-focused:not(.canvas-node-group) .canvas-node-container {

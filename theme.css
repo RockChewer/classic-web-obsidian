@@ -1478,6 +1478,11 @@ body {
   box-shadow: 0 0 0 1px var(--cw-shadow), 1px 1px 0 1px var(--cw-dark);
 }
 
+:where(.theme-dark) .canvas-node:not(.canvas-node-group):not(.is-themed) .canvas-node-container {
+  border-color: #505050;
+  box-shadow: 0 0 0 calc(1px * var(--zoom-multiplier, 1)) var(--cw-light), 1px 1px 0 calc(1px * var(--zoom-multiplier, 1)) var(--cw-dark);
+}
+
 .canvas-node.is-themed:not(.canvas-node-group) .canvas-node-container {
   border-width: 3px;
   box-shadow: 1px 1px 0 1px var(--cw-dark);
